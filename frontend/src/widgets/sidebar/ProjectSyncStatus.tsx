@@ -73,14 +73,14 @@ export function ProjectSyncStatus({projectId, refreshKey = ''}: ProjectSyncStatu
   }, [])
 
   if (!current) {
-    return <p className="mt-2 text-[11px] leading-relaxed text-[#748079]" role="status">Проверяем обновление…</p>
+    return <p className="mt-2 text-[11px] leading-relaxed text-caption" role="status">Проверяем обновление…</p>
   }
 
   if (!current.data) {
     return (
       <div className="mt-2 text-[11px] leading-relaxed">
-        <p className="text-[#b45309]" title={current.error ?? undefined}>Не удалось проверить обновление</p>
-        <button className="mt-1 cursor-pointer text-[#59665f] underline underline-offset-2" type="button" onClick={() => setRetry((value) => value + 1)}>
+        <p className="text-[color:var(--theme-warning,#b45309)]" title={current.error ?? undefined}>Не удалось проверить обновление</p>
+        <button className="mt-1 cursor-pointer text-control-text underline underline-offset-2" type="button" onClick={() => setRetry((value) => value + 1)}>
           Повторить
         </button>
       </div>
@@ -92,7 +92,7 @@ export function ProjectSyncStatus({projectId, refreshKey = ''}: ProjectSyncStatu
   const color = data.state === 'ready' ? 'bg-[#22c55e]' : data.state === 'error' ? 'bg-[#fb7185]' : 'bg-[#fbbf24]'
 
   return (
-    <div className="mt-2 space-y-1 text-[11px] leading-relaxed text-[#748079]" role="status">
+    <div className="mt-2 space-y-1 text-[11px] leading-relaxed text-caption" role="status">
       {data.last_success_at && (
         <p>
           Последнее обновление:{' '}

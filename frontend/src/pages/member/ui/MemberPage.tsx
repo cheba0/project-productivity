@@ -16,7 +16,7 @@ import {EditMemberDialog} from './EditMemberDialog'
 import {MemberActivityPanel} from './MemberActivityPanel'
 
 const numberFormat = new Intl.NumberFormat('ru-RU', {maximumFractionDigits: 2})
-const panelClass = 'min-w-0 rounded-2xl border border-solid border-[#e3e8e5] bg-white shadow-sm'
+const panelClass = 'min-w-0 rounded-2xl border border-solid border-panel-border bg-card shadow-sm'
 
 function number(value: number | null): string {
   return value === null ? '—' : numberFormat.format(value)
@@ -261,17 +261,17 @@ function MemberDetails({projectId, memberId}: {projectId: string; memberId: stri
   ]
 
   return (
-    <section className="grid min-w-0 gap-5 text-[#18201c]">
+    <section className="grid min-w-0 gap-5 text-foreground">
       {periodControls}
 
       {periodNotice && (
-        <p role="status" className="rounded-lg bg-[#fff5df] p-3 text-xs text-[#815d12]">
+        <p role="status" className="rounded-lg bg-[var(--theme-amber,#fff5df)] p-3 text-xs text-[color:var(--theme-warning,#815d12)]">
           {periodNotice}
         </p>
       )}
 
       {error && (
-        <div role="alert" className="flex flex-wrap items-center gap-3 text-sm text-[#b42318]">
+        <div role="alert" className="flex flex-wrap items-center gap-3 text-sm text-[color:var(--theme-danger,#b42318)]">
           <p>Не удалось обновить показатели: {error}. Показаны ранее загруженные данные.</p>
           <Button type="button" variant="outline" size="sm" onClick={retry}>Повторить</Button>
         </div>
@@ -281,7 +281,7 @@ function MemberDetails({projectId, memberId}: {projectId: string; memberId: stri
         <aside className={`${panelClass} p-5`}>
           <div className="flex items-center gap-4">
             <span
-              className="flex size-[72px] shrink-0 items-center justify-center rounded-full bg-[#c4efd0] text-2xl font-bold"
+              className="flex size-[72px] shrink-0 items-center justify-center rounded-full bg-[var(--theme-active,#c4efd0)] text-2xl font-bold"
               aria-hidden="true"
             >
               {initials}
@@ -289,18 +289,18 @@ function MemberDetails({projectId, memberId}: {projectId: string; memberId: stri
             <h1 className="min-w-0 !text-lg !leading-snug [overflow-wrap:anywhere]">{name}</h1>
           </div>
 
-          <p className="mt-4 text-xs text-[#748079]">
+          <p className="mt-4 text-xs text-caption">
             {roleLabel(profile.role)} · {projectName}
           </p>
 
           <div className="mt-4 flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-2 rounded-full border border-solid border-[#d6ded8] px-2.5 py-1 text-[11px]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-solid border-control-border px-2.5 py-1 text-[11px]">
               <i className="size-2 rounded-full" style={{backgroundColor: status.color}} aria-hidden="true" />
               {status.label}
             </span>
 
             {canEdit && (
-              <Button type="button" variant="outline" size="xs" className="h-7 text-xs !bg-white" onClick={() => setEditing(true)}>
+              <Button type="button" variant="outline" size="xs" className="h-7 text-xs !bg-card" onClick={() => setEditing(true)}>
                 <Pencil size={12} aria-hidden="true" />
                 Редактировать
               </Button>
@@ -308,13 +308,13 @@ function MemberDetails({projectId, memberId}: {projectId: string; memberId: stri
           </div>
 
           <dl className="mt-7 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-4 text-xs">
-            <dt className="text-[#748079]">Email</dt>
+            <dt className="text-caption">Email</dt>
             <dd className="m-0 break-words text-right">{profile.email}</dd>
 
-            <dt className="text-[#748079]">Телефон</dt>
+            <dt className="text-caption">Телефон</dt>
             <dd className="m-0 break-words text-right">{profile.phone || '—'}</dd>
 
-            <dt className="text-[#748079]">Telegram</dt>
+            <dt className="text-caption">Telegram</dt>
             <dd className="m-0 break-words text-right">{profile.telegram || '—'}</dd>
           </dl>
 
@@ -337,14 +337,14 @@ function MemberDetails({projectId, memberId}: {projectId: string; memberId: stri
           </div>
 
           <dl className="mt-8 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 text-xs">
-            <dt className="text-[#748079]">Отклонение</dt>
+            <dt className="text-caption">Отклонение</dt>
             <dd className="m-0 text-right">
-              <span className="inline-block rounded-full border border-solid border-[#d6ded8] bg-[#f5f7f6] px-3 py-1">
+              <span className="inline-block rounded-full border border-solid border-control-border bg-[var(--theme-field,#f5f7f6)] px-3 py-1">
                 {deviationText}
               </span>
             </dd>
 
-            <dt className="text-[#748079]">Факт / план</dt>
+            <dt className="text-caption">Факт / план</dt>
             <dd className="m-0 text-right font-bold">
               {number(actual)} / {number(planned)} ч
             </dd>
@@ -355,10 +355,10 @@ function MemberDetails({projectId, memberId}: {projectId: string; memberId: stri
           <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {stats.map((stat) => (
               <article key={stat.title} className={`${panelClass} min-h-[122px] p-4`}>
-                <h2 className="m-0 text-[11px] font-normal text-[#748079]">{stat.title}</h2>
+                <h2 className="m-0 text-[11px] font-normal text-caption">{stat.title}</h2>
                 <strong className="mt-3 block break-words text-2xl leading-tight">{stat.value}</strong>
 
-                <p className="mt-2 flex items-start gap-1.5 text-[11px] text-[#748079]">
+                <p className="mt-2 flex items-start gap-1.5 text-[11px] text-caption">
                   {stat.dot && (
                     <i className="mt-1 size-2 shrink-0 rounded-full" style={{backgroundColor: stat.dot}} aria-hidden="true" />
                   )}

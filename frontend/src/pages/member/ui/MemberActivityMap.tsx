@@ -253,7 +253,7 @@ export function MemberActivityMap({
       ? intensity(
           values.commits,
           maxCommits,
-          ['#d4d2ff', '#aaa7ff', '#7774ff'],
+          ['var(--theme-purple, #d4d2ff)', '#aaa7ff', '#7774ff'],
         )
       : null
 
@@ -261,15 +261,15 @@ export function MemberActivityMap({
       ? intensity(
           values.entries,
           maxEntries,
-          ['#beeac8', '#7bd78f', '#32bf55'],
+          ['var(--theme-active, #beeac8)', '#7bd78f', '#32bf55'],
         )
       : null
 
     const background = !hasData
-      ? '#ffffff'
+      ? 'var(--theme-panel, #ffffff)'
       : gitlab && redmine
         ? `linear-gradient(135deg, ${gitlab} 50%, ${redmine} 50%)`
-        : gitlab || redmine || '#edf0ee'
+        : gitlab || redmine || 'var(--theme-track, #edf0ee)'
 
     const dates = cell.start === cell.end
       ? formatDay(cell.start)
@@ -300,14 +300,14 @@ export function MemberActivityMap({
         role="img"
         aria-label={description}
         title={description}
-        className={['block rounded-lg border', 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#18201c]', inCurrentSprint ? 'ring-1 ring-[#7774ff] ring-offset-2 ring-offset-white' : '',].join(' ')}
+        className={['block rounded-lg border', 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--theme-line,#18201c)]', inCurrentSprint ? 'ring-1 ring-[#7774ff] ring-offset-2 ring-offset-white' : '',].join(' ')}
         style={{
           width: cellSize,
           height: cellSize,
           background,
           borderStyle:
             !hasData || cell.weekend ? 'dashed' : 'solid',
-          borderColor: hasData ? '#bdc8c0' : '#dce0dd',
+          borderColor: hasData ? 'var(--theme-line, #bdc8c0)' : 'var(--theme-line, #dce0dd)',
         }}
       />
     )
@@ -328,7 +328,7 @@ export function MemberActivityMap({
         >
           <div className="flex w-max gap-1.5">
             <div
-              className="mr-2 grid gap-1.5 text-[11px] text-[#748079]"
+              className="mr-2 grid gap-1.5 text-[11px] text-caption"
               style={rowsStyle}
             >
               <span />
@@ -349,14 +349,14 @@ export function MemberActivityMap({
                 className="grid gap-1.5"
                 style={rowsStyle}
               >
-                <span className="text-center text-[11px] text-[#748079]">
+                <span className="text-center text-[11px] text-caption">
                   {!monthly &&
                   (index === 0 || columns[index - 1].year !== column.year)
                     ? column.year
                     : ''}
                 </span>
 
-                <span className="text-center text-[11px] text-[#748079]">
+                <span className="text-center text-[11px] text-caption">
                   {monthly
                     ? index === 0 ? monthLabel(selection) : ''
                     : column.label}
@@ -370,12 +370,12 @@ export function MemberActivityMap({
           </div>
         </div>
 
-        <div className="flex min-w-0 flex-wrap gap-5 min-[1400px]:flex-col min-[1400px]:border-0 min-[1400px]:border-l min-[1400px]:border-solid min-[1400px]:border-[#edf0ee] min-[1400px]:pl-5">
+        <div className="flex min-w-0 flex-wrap gap-5 min-[1400px]:flex-col min-[1400px]:border-0 min-[1400px]:border-l min-[1400px]:border-solid min-[1400px]:border-divider min-[1400px]:pl-5">
           <div>
             <strong className="block text-3xl">
               {gitlabAvailable ? data.summary.commits : '—'}
             </strong>
-            <span className="text-xs text-[#748079]">коммитов</span>
+            <span className="text-xs text-caption">коммитов</span>
           </div>
 
           <div>
@@ -384,7 +384,7 @@ export function MemberActivityMap({
                 ? data.summary.redmine_entries ?? '—'
                 : '—'}
             </strong>
-            <span className="text-xs text-[#748079]">
+            <span className="text-xs text-caption">
               записей трудозатрат
             </span>
           </div>
@@ -395,17 +395,17 @@ export function MemberActivityMap({
                 ? data.summary.active_weeks
                 : '—'}
             </strong>
-            <span className="text-xs text-[#748079]">
+            <span className="text-xs text-caption">
               активных недель
             </span>
           </div>
         </div>
       </div>
 
-      <footer className="mt-auto flex flex-wrap gap-x-4 gap-y-2 border-0 border-t border-solid border-[#edf0ee] pt-4 text-[11px] text-[#748079]">
+      <footer className="mt-auto flex flex-wrap gap-x-4 gap-y-2 border-0 border-t border-solid border-divider pt-4 text-[11px] text-caption">
         <span className={legendItemClass}>
           <i
-            className="size-4 rounded bg-[#edf0ee]"
+            className="size-4 rounded bg-[var(--theme-track,#edf0ee)]"
             aria-hidden="true"
           />
           Нет активности
@@ -413,7 +413,7 @@ export function MemberActivityMap({
 
         <span className={legendItemClass}>
           GitLab
-          {['#d4d2ff', '#aaa7ff', '#7774ff'].map((color) => (
+          {['var(--theme-purple, #d4d2ff)', '#aaa7ff', '#7774ff'].map((color) => (
             <i
               key={color}
               className="size-4 rounded"
@@ -425,7 +425,7 @@ export function MemberActivityMap({
 
         <span className={legendItemClass}>
           Redmine
-          {['#beeac8', '#7bd78f', '#32bf55'].map((color) => (
+          {['var(--theme-active, #beeac8)', '#7bd78f', '#32bf55'].map((color) => (
             <i
               key={color}
               className="size-4 rounded"
@@ -449,7 +449,7 @@ export function MemberActivityMap({
 
         <span className={legendItemClass}>
           <i
-            className="size-4 rounded border border-dashed border-[#bdc8c0] bg-[#edf0ee]"
+            className="size-4 rounded border border-dashed border-[color:var(--theme-line,#bdc8c0)] bg-[var(--theme-track,#edf0ee)]"
             aria-hidden="true"
           />
           Выходной
@@ -457,7 +457,7 @@ export function MemberActivityMap({
 
         <span className={legendItemClass}>
           <i
-            className="size-4 rounded border border-dashed border-[#dce0dd] bg-white"
+            className="size-4 rounded border border-dashed border-border bg-card"
             aria-hidden="true"
           />
           Нет сохранённых данных
@@ -466,7 +466,7 @@ export function MemberActivityMap({
         {currentSprint && (
           <span className={legendItemClass}>
             <i
-              className="size-4 rounded border border-solid border-[#7774ff] bg-white"
+              className="size-4 rounded border border-solid border-[#7774ff] bg-card"
               aria-hidden="true"
             />
             Текущий спринт {currentSprint.number}

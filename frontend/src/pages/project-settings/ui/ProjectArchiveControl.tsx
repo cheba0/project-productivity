@@ -58,7 +58,7 @@ export function ProjectArchiveControl({
     <>
       <button
         type="button" disabled={disabled || busy}
-        className="border-0 bg-transparent px-0 py-2 text-xs font-semibold text-[#65736a] hover:text-[#18201c] hover:underline disabled:cursor-not-allowed disabled:opacity-50"
+        className="border-0 bg-transparent px-0 py-2 text-xs font-semibold text-[color:var(--theme-muted,#65736a)] hover:text-foreground hover:underline disabled:cursor-not-allowed disabled:opacity-50"
         onClick={() => {
             setError(null)
             setOpen(true)
@@ -70,29 +70,29 @@ export function ProjectArchiveControl({
       <Dialog open={open} onOpenChange={(nextOpen) => {
         if (!nextOpen) close()
       }}>
-        <DialogContent className="rounded-2xl bg-white p-5 text-[#18201c] sm:max-w-[440px]">
+        <DialogContent className="rounded-2xl bg-card p-5 text-foreground sm:max-w-[440px]">
           <DialogHeader className="text-left">
             <DialogTitle className="text-base">
               {archived ? 'Восстановить проект?' : 'Перенести проект в архив?'}
             </DialogTitle>
 
-            <DialogDescription className="text-xs leading-relaxed text-[#748079]">
+            <DialogDescription className="text-xs leading-relaxed text-caption">
               {archived
                 ? `Проект «${project.name}» вернётся в обычный список проектов.`
                 : `Проект «${project.name}» будет перенесён в архив. Его можно восстановить позже.`}
             </DialogDescription>
           </DialogHeader>
 
-          <p className="text-xs text-[#748079]">
+          <p className="text-xs text-caption">
             Изменения в полях настроек этим действием не сохраняются.
           </p>
 
-          {error && <p role="alert" className="text-xs text-[#b42318]">{error}</p>}
+          {error && <p role="alert" className="text-xs text-[color:var(--theme-danger,#b42318)]">{error}</p>}
 
           <div className="flex justify-end gap-2">
             <Button
               type="button" variant="outline" disabled={busy || disabled}
-              className="border-[#22bf45] bg-[#e6f7eb] text-[#18201c] hover:bg-[#d8f2df]"
+              className="border-[#22bf45] bg-soft-green text-foreground hover:bg-[var(--theme-active,#d8f2df)]"
               onClick={() => void confirm()}
             >
               {busy ? 'Выполняем…' : archived ? 'Восстановить' : 'В архив'}

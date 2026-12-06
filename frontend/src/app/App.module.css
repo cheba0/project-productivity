@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: 248px minmax(0, 1fr);
   min-height: 100dvh;
-  background: #f4f6f5;
+  background: var(--theme-canvas, #f4f6f5);
   --bottom-panel-height: 72px;
   --content-padding: 24px;
 }

@@ -1,14 +1,14 @@
 :root {
   font-family: Inter, 'Segoe UI', Arial, sans-serif;
-  color: #252927;
-  background: #fff;
+  color: var(--theme-text, #252927);
+  background: var(--theme-canvas, #fff);
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
-  --text: #252927;
-  --muted: #747b77;
-  --border: #dce0dd;
-  --border-strong: #a6ada8;
-  --surface: #fcfdfc;
+  --text: var(--theme-text, #252927);
+  --muted: var(--theme-muted, #747b77);
+  --border: var(--theme-line, #dce0dd);
+  --border-strong: var(--theme-line, #a6ada8);
+  --surface: var(--theme-canvas, #fcfdfc);
   --green: #26bb46;
 }
 * {
@@ -53,7 +53,7 @@ select:focus-visible {
   padding: 9px 14px;
   border: 1px solid var(--border-strong);
   border-radius: 10px;
-  background: white;
+  background: var(--theme-panel, white);
   color: var(--text);
 }
 .icon-button {
@@ -63,10 +63,10 @@ select:focus-visible {
   padding: 6px;
 }
 .icon-button:disabled {
-  color: #8b928e;
+  color: var(--theme-muted, #8b928e);
 }
 .button:hover:not(:disabled) {
-  background: #f0f4f0;
+  background: var(--theme-hover, #f0f4f0);
 }
 .sr-only {
   position: absolute;
@@ -85,9 +85,34 @@ select:focus-visible {
   left: 80px;
   z-index: 10;
   padding: 12px;
-  background: white;
+  background: var(--theme-panel, white);
   color: var(--text);
 }
 .skip-link:focus {
   top: 10px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --theme-canvas: #1b1d1e;
+  --theme-panel: #2c353a;
+  --theme-chrome: #293237;
+  --theme-field: #1e2224;
+  --theme-hover: #39464a;
+  --theme-line: #47534f;
+  --theme-track: #4b5e55;
+  --theme-text: #eaf0ed;
+  --theme-muted: #a3b4ab;
+  --theme-green: #4bc46d;
+  --theme-selected: #42a75e;
+  --theme-active: #2a493b;
+  --theme-plan-green: #42644c;
+  --theme-plan-purple: #50547a;
+  --theme-purple: #343d55;
+  --theme-rose: #503741;
+  --theme-amber: #4e4631;
+  --theme-blue: #294754;
+  --theme-danger: #ff8198;
+  --theme-warning: #ffd16a;
+  --theme-ink: #101b14;
 }

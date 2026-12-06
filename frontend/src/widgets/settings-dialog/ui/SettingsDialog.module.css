@@ -8,8 +8,8 @@
 
   border: 0;
   border-radius: 22px;
-  background: #fff;
-  color: #18201c;
+  background: var(--theme-panel, #fff);
+  color: var(--theme-text, #18201c);
 
   box-shadow: 0 24px 70px rgb(0 0 0 / 22%);
 }
@@ -45,12 +45,12 @@
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: #78847c;
+  color: var(--theme-muted, #78847c);
   cursor: pointer;
 }
 
 .closeButton:hover {
-  background: #f0f5f2;
+  background: var(--theme-hover, #f0f5f2);
 }
 
 .notifications {
@@ -67,7 +67,7 @@
 .notifications p,
 .appearance p {
   margin: 0;
-  color: #7c8781;
+  color: var(--theme-muted, #7c8781);
   font-size: 14px;
   line-height: 1.5;
 }
@@ -99,10 +99,10 @@
   min-height: 42px;
   padding: 9px 17px;
 
-  border: 1px solid #cbd5ce;
+  border: 1px solid var(--theme-line, #cbd5ce);
   border-radius: 999px;
-  background: #fff;
-  color: #26332b;
+  background: var(--theme-panel, #fff);
+  color: var(--theme-text, #26332b);
 
   font: inherit;
   font-size: 16px;
@@ -110,19 +110,19 @@
 }
 
 .themeButton:hover {
-  background: #f1f8f3;
+  background: var(--theme-active, #f1f8f3);
 }
 
 .selectedTheme {
   border-color: #22bf45;
-  background: #22bf45;
-  color: #fff;
+  background: var(--theme-selected, #22bf45);
+  color: var(--theme-ink, #fff);
   font-weight: 650;
 }
 
 .previewHint {
   margin: 12px 0 0;
-  color: #859088;
+  color: var(--theme-muted, #859088);
   font-size: 12px;
   line-height: 1.5;
 }
@@ -139,8 +139,8 @@
 
   border: 1px solid #22bf45;
   border-radius: 11px;
-  background: #e7f7eb;
-  color: #18201c;
+  background: var(--theme-active, #e7f7eb);
+  color: var(--theme-text, #18201c);
 
   font: inherit;
   font-size: 17px;
@@ -149,7 +149,7 @@
 }
 
 .doneButton:hover {
-  background: #d9f2e0;
+  background: var(--theme-active, #d9f2e0);
 }
 
 .dialog button:focus-visible {

@@ -5,7 +5,7 @@ import {getProject, type ProjectDto} from '../../entities/project'
 import {useProjectHeaderStore} from '../../store/projectHeaderStore'
 import {useProjectSyncStore} from '../../store/projectSyncStore'
 
-const linkClass = 'text-[#859088] no-underline hover:text-[#169a37] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22bf45]'
+const linkClass = 'text-subtle no-underline hover:text-[color:var(--theme-green,#169a37)] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22bf45]'
 
 export function Header() {
   const createMatch = useMatch('/projects/new')
@@ -46,33 +46,33 @@ export function Header() {
   const memberName = member?.name?.trim() || member?.email || 'Участник'
 
   return (
-    <header className="flex min-h-[64px] flex-wrap items-center justify-between gap-x-5 gap-y-3 border-0 border-b border-solid border-[#e5eae7] bg-white px-4 py-3 sm:px-6">
+    <header className="flex min-h-[64px] flex-wrap items-center justify-between gap-x-5 gap-y-3 border-0 border-b border-solid border-[color:var(--theme-line,#e5eae7)] bg-chrome px-4 py-3 sm:px-6">
       <div className="min-w-0">
         {isCreatePage || projectId ? (
           <nav className="flex min-w-0 flex-wrap items-center gap-2 text-[13px]" aria-label="Навигационная цепочка">
             <Link className={linkClass} to="/">Проекты</Link>
-            <span className="text-[#9aa49e]" aria-hidden="true">›</span>
+            <span className="text-[color:var(--theme-muted,#9aa49e)]" aria-hidden="true">›</span>
 
             {isCreatePage ? (
-              <span className="font-bold text-[#18201c]" aria-current="page">Новый проект</span>
+              <span className="font-bold text-foreground" aria-current="page">Новый проект</span>
             ) : isMemberPage || isSettingsPage ? (
               <>
                 <Link className={`${linkClass} break-words`} to={`/projects/${projectId}`}>
                   {projectName}
                 </Link>
-                <span className="text-[#9aa49e]" aria-hidden="true">›</span>
-                <span className="break-words font-bold text-[#18201c]" aria-current="page">
+                <span className="text-[color:var(--theme-muted,#9aa49e)]" aria-hidden="true">›</span>
+                <span className="break-words font-bold text-foreground" aria-current="page">
                   {isMemberPage ? memberName : 'Настройки'}
                 </span>
               </>
             ) : (
-              <span className="break-words font-bold text-[#18201c]" aria-current="page">
+              <span className="break-words font-bold text-foreground" aria-current="page">
                 {projectName}
               </span>
             )}
           </nav>
         ) : (
-          <span className="text-[15px] font-bold text-[#18201c]">Проекты</span>
+          <span className="text-[15px] font-bold text-foreground">Проекты</span>
         )}
       </div>
 
@@ -80,7 +80,7 @@ export function Header() {
         {showSprintControls ? (
           <div ref={setControlsElement} className="flex min-w-0 items-center" />
         ) : (
-          <label className="hidden min-h-10 w-[220px] items-center gap-2.5 rounded-[10px] border border-solid border-[#e1e7e3] bg-[#f5f7f6] px-3 text-[#8c9790] md:flex xl:w-[280px]">
+          <label className="hidden min-h-10 w-[220px] items-center gap-2.5 rounded-[10px] border border-solid border-[color:var(--theme-line,#e1e7e3)] bg-[var(--theme-field,#f5f7f6)] px-3 text-[color:var(--theme-muted,#8c9790)] md:flex xl:w-[280px]">
             <Search size={17} className="shrink-0" aria-hidden="true" />
             <input
               type="search"
@@ -88,7 +88,7 @@ export function Header() {
               aria-label="Поиск по проектам и студентам"
               disabled
               title="Поиск пока не подключён"
-              className="min-w-0 w-full border-0 bg-transparent p-0 font-[inherit] text-xs text-[#8c9790] placeholder:text-[#8c9790]"
+              className="min-w-0 w-full border-0 bg-transparent p-0 font-[inherit] text-xs text-[color:var(--theme-muted,#8c9790)] placeholder:text-[color:var(--theme-muted,#8c9790)]"
             />
           </label>
         )}

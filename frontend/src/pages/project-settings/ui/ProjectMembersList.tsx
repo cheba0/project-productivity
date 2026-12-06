@@ -28,7 +28,7 @@ function roleLabel(value: string): string {
   return value
 }
 
-const avatarColors = ['#c4efd0', '#d8d9ff', '#ffe0e7', '#fff0cb', '#dcf0fa']
+const avatarColors = ['var(--theme-active, #c4efd0)', 'var(--theme-purple, #d8d9ff)', 'var(--theme-rose, #ffe0e7)', 'var(--theme-amber, #fff0cb)', 'var(--theme-purple, #dcf0fa)']
 
 export function ProjectMembersList({
   projectId, members, canManage, disabled = false, onRemoved,
@@ -41,11 +41,11 @@ export function ProjectMembersList({
         {members.map((member, index) => (
           <li
             key={member.id}
-            className="flex items-center gap-2 border-0 border-b border-solid border-[#edf0ee] last:border-b-0"
+            className="flex items-center gap-2 border-0 border-b border-solid border-divider last:border-b-0"
           >
             <Link
               to={`/projects/${projectId}/members/${member.id}`}
-              className="flex min-w-0 flex-1 items-center gap-3 rounded-lg py-3 text-inherit no-underline hover:bg-[#f5f7f6]"
+              className="flex min-w-0 flex-1 items-center gap-3 rounded-lg py-3 text-inherit no-underline hover:bg-[var(--theme-field,#f5f7f6)]"
             >
               <span
                 className="flex size-9 shrink-0 items-center justify-center rounded-full text-xs font-bold"
@@ -57,7 +57,7 @@ export function ProjectMembersList({
 
               <span className="grid min-w-0 gap-1">
                 <strong className="break-words text-xs">{member.name || member.email}</strong>
-                <span className="text-[11px] leading-relaxed text-[#748079]">
+                <span className="text-[11px] leading-relaxed text-caption">
                   {roleLabel(member.role)}{member.is_pending ? ' · Ещё не вошёл в приложение' : ''}
                 </span>
               </span>
@@ -67,7 +67,7 @@ export function ProjectMembersList({
               <Button
                 type="button" variant="ghost" size="icon"
                 disabled={disabled} onClick={() => setSelected(member)}
-                className="size-8 shrink-0 !bg-transparent !shadow-none text-[#85918a] hover:text-[#c62844]"
+                className="size-8 shrink-0 !bg-transparent !shadow-none text-[color:var(--theme-muted,#85918a)] hover:text-[color:var(--theme-danger,#c62844)]"
                 aria-label={`Удалить участника ${member.name || member.email}`}
                 title="Удалить из проекта"
               >
@@ -79,7 +79,7 @@ export function ProjectMembersList({
       </ul>
 
       {members.length === 0 && (
-        <p className="text-sm text-[#748079]">Участников пока нет.</p>
+        <p className="text-sm text-caption">Участников пока нет.</p>
       )}
 
       {selected && (
@@ -134,21 +134,21 @@ function RemoveMemberDialog({projectId, member, onClose, onRemoved}: RemoveMembe
     <Dialog open onOpenChange={(open) => {
       if (!open) close()
     }}>
-      <DialogContent className="rounded-2xl bg-white p-5 text-[#18201c] sm:max-w-[420px]">
+      <DialogContent className="rounded-2xl bg-card p-5 text-foreground sm:max-w-[420px]">
         <DialogHeader className="text-left">
           <DialogTitle className="text-base">Удалить участника?</DialogTitle>
-          <DialogDescription className="text-xs leading-relaxed text-[#748079]">
+          <DialogDescription className="text-xs leading-relaxed text-caption">
             Участник «{member.name || member.email}» будет исключён из этого проекта.
           </DialogDescription>
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="grid gap-4" aria-busy={removing}>
-          {error && <p role="alert" className="text-xs text-[#b42318]">{error}</p>}
+          {error && <p role="alert" className="text-xs text-[color:var(--theme-danger,#b42318)]">{error}</p>}
 
           <div className="flex justify-end gap-2">
             <Button
               type="submit" variant="outline" disabled={removing}
-              className="border-[#c62844] bg-[#fff0f3] text-[#c62844] hover:bg-[#ffe1e8]"
+              className="border-[#c62844] bg-[var(--theme-field,#fff0f3)] text-[color:var(--theme-danger,#c62844)] hover:bg-[var(--theme-rose,#ffe1e8)]"
             >
               {removing ? 'Удаляем…' : 'Удалить'}
             </Button>

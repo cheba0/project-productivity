@@ -14,9 +14,9 @@
   padding: 28px var(--sidebar-padding) 0;
   overflow-y: auto;
 
-  border-right: 1px solid #e5eae7;
-  background: #fff;
-  color: #18201c;
+  border-right: 1px solid var(--theme-line, #e5eae7);
+  background: var(--theme-chrome, #fff);
+  color: var(--theme-text, #18201c);
 }
 
 .brand {
@@ -45,7 +45,7 @@
 
 .caption {
   margin: 0 10px 10px;
-  color: #97a29c;
+  color: var(--theme-muted, #97a29c);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -61,24 +61,24 @@
 
   border-left: 3px solid transparent;
   border-radius: 10px;
-  color: #46524b;
+  color: var(--theme-text, #46524b);
   font-size: 14px;
   text-decoration: none;
 }
 
 .navLink:hover {
-  background: #f3f7f4;
+  background: var(--theme-hover, #f3f7f4);
 }
 
 .active {
   border-left-color: #20bd46;
-  background: #e7f7eb;
-  color: #18201c;
+  background: var(--theme-active, #e7f7eb);
+  color: var(--theme-text, #18201c);
   font-weight: 650;
 }
 
 .active svg {
-  color: #16ad3c;
+  color: var(--theme-green, #16ad3c);
 }
 
 .bottom {
@@ -100,7 +100,7 @@
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: #46524b;
+  color: var(--theme-text, #46524b);
   font: inherit;
   text-align: left;
   cursor: pointer;
@@ -108,11 +108,11 @@
 
 .action svg {
   flex-shrink: 0;
-  color: #829087;
+  color: var(--theme-muted, #829087);
 }
 
 .action:hover:not(:disabled) {
-  background: #f3f7f4;
+  background: var(--theme-hover, #f3f7f4);
 }
 
 .action:disabled {
@@ -132,8 +132,8 @@
   margin-right: 0;
   padding: 12px 6px;
 
-  border-top: 1px solid #e1e7e3;
-  background: #fff;
+  border-top: 1px solid var(--theme-line, #e1e7e3);
+  background: var(--theme-chrome, #fff);
 }
 
 .avatar {
@@ -144,8 +144,8 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: #e1e2ff;
-  color: #26284a;
+  background: var(--theme-purple, #e1e2ff);
+  color: var(--theme-text, #26284a);
   font-size: 13px;
   font-weight: 700;
 }
@@ -162,7 +162,7 @@
 }
 
 .profileText span {
-  color: #87928b;
+  color: var(--theme-muted, #87928b);
   font-size: 12px;
 }
 
@@ -175,14 +175,14 @@
 .integrationPanel {
   margin-top: 20px;
   padding: 12px;
-  border: 1px solid #e3e8e5;
+  border: 1px solid var(--theme-line, #e3e8e5);
   border-radius: 14px;
-  background: #f9fbfa;
+  background: var(--theme-chrome, #f9fbfa);
 }
 
 .integrationCaption {
   margin: 0 0 8px;
-  color: #748079;
+  color: var(--theme-muted, #748079);
   font-size: 12px;
 }
 
@@ -203,8 +203,8 @@
   padding: 8px 10px;
   border: 0;
   border-radius: 20px;
-  background: #e6f7eb;
-  color: #18201c;
+  background: var(--theme-active, #e6f7eb);
+  color: var(--theme-text, #18201c);
   font: inherit;
   font-size: 12px;
   cursor: pointer;
@@ -230,11 +230,11 @@
 
 .integrationMessage {
   margin-bottom: 0;
-  color: #68756e;
+  color: var(--theme-muted, #68756e);
 }
 
 .integrationErrors {
-  color: #b42318;
+  color: var(--theme-danger, #b42318);
 }
 
 .integrationErrors p {

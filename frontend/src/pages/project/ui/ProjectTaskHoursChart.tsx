@@ -62,17 +62,17 @@ export function ProjectTaskHoursChart({
 
   if (!current || !current.data) {
     return (
-      <section className="min-w-0 rounded-2xl border border-solid border-[#e3e8e5] bg-white p-5 shadow-sm">
+      <section className="min-w-0 rounded-2xl border border-solid border-panel-border bg-card p-5 shadow-sm">
         <h2 className="m-0 text-[15px] font-bold">Трудозатраты по задачам</h2>
 
         {!current ? (
-          <p className="mt-5 text-sm text-[#748079]" role="status">Загружаем задачи за весь период…</p>
+          <p className="mt-5 text-sm text-caption" role="status">Загружаем задачи за весь период…</p>
         ) : (
-          <div className="mt-5 space-y-3 text-sm text-[#748079]" role="alert">
+          <div className="mt-5 space-y-3 text-sm text-caption" role="alert">
             <p>{current.error}</p>
             <button
               type="button"
-              className="cursor-pointer rounded-lg border border-solid border-[#d6ded8] bg-white px-3 py-2 text-xs"
+              className="cursor-pointer rounded-lg border border-solid border-control-border bg-card px-3 py-2 text-xs"
               onClick={() => setRetry((value) => value + 1)}
             >
               Повторить

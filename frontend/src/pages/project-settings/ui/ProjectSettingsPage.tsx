@@ -225,9 +225,9 @@ function SettingsEditor({initialProject}: {initialProject: ProjectDto}) {
 
   const disabled = !canManage || saving || archiveBusy
   const dateInputClass =
-    'h-10 w-[110px] rounded-full border-[#cbd4ce] bg-white px-3 text-center text-sm text-[#85918a] [&::-webkit-calendar-picker-indicator]:hidden'
+    'h-10 w-[110px] rounded-full border-input bg-field px-3 text-center text-sm text-[color:var(--theme-muted,#85918a)] [&::-webkit-calendar-picker-indicator]:hidden'
   const fieldClass = 'grid gap-2 text-xs'
-  const inputClass = 'h-9 bg-white'
+  const inputClass = 'h-9 bg-field'
 
   return (
     <section className={styles.page} aria-labelledby="settings-title">
@@ -237,7 +237,7 @@ function SettingsEditor({initialProject}: {initialProject: ProjectDto}) {
       </header>
 
       {!canManage && (
-        <p className="text-sm text-[#748079]">
+        <p className="text-sm text-caption">
           Изменять настройки может только владелец проекта.
         </p>
       )}
@@ -267,7 +267,7 @@ function SettingsEditor({initialProject}: {initialProject: ProjectDto}) {
                   />
                 </label>
 
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-3 text-sm text-[#58655e]">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-3 text-sm text-[color:var(--theme-text,#58655e)]">
                   <span>Сроки проекта</span>
 
                   <label className="flex items-center gap-3">
@@ -314,7 +314,7 @@ function SettingsEditor({initialProject}: {initialProject: ProjectDto}) {
 
                 <label className="flex items-center justify-between gap-3">
                   <span className="flex items-center gap-2">
-                    <i className="size-2 shrink-0 rounded-full bg-[#22bf45]" aria-hidden="true" />
+                    <i className="size-2 shrink-0 rounded-full bg-[var(--theme-selected,#22bf45)]" aria-hidden="true" />
                     Идёт работа / Активен
                   </span>
                   <span className="flex items-center gap-2">
@@ -435,13 +435,13 @@ function SettingsEditor({initialProject}: {initialProject: ProjectDto}) {
           </div>
         </div>
 
-        {saveError && <p role="alert" className="px-1 text-sm text-[#b42318]">{saveError}</p>}
+        {saveError && <p role="alert" className="px-1 text-sm text-[color:var(--theme-danger,#b42318)]">{saveError}</p>}
 
         <footer className={styles.actions}>
           <div className={styles.primaryActions}>
             <Button
               type="submit" variant="outline" disabled={disabled}
-              className="border-[#22bf45] bg-[#e6f7eb] text-[#18201c] hover:bg-[#d8f2df]"
+              className="border-[#22bf45] bg-soft-green text-foreground hover:bg-[var(--theme-active,#d8f2df)]"
             >
               {saving ? 'Сохраняем…' : 'Сохранить'}
             </Button>

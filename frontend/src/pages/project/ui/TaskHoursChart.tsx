@@ -188,20 +188,20 @@ export function TaskHoursChart({
   const visibleTooltip = tooltip && tasks.includes(tooltip.task) ? tooltip : null
 
   return (
-    <section className="min-w-0 rounded-2xl border border-solid border-[#e3e8e5] bg-white p-4 shadow-sm sm:p-5">
+    <section className="min-w-0 rounded-2xl border border-solid border-panel-border bg-card p-4 shadow-sm sm:p-5">
       <header className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
         <div className="min-w-0">
           <h2 className="m-0 text-[15px] font-bold">Трудозатраты по задачам</h2>
 
           {redmineAvailable && (
-            <p className="mt-1 text-xs leading-relaxed text-[#748079]">
+            <p className="mt-1 text-xs leading-relaxed text-caption">
               Выполнено {completed} из {tasks.length} · факт {hours(actual)} ч при плане {hasEstimates ? `${hours(planned)} ч` : '—'}
             </p>
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#46524b]" aria-label="Обозначения графика">
-          <LegendPair colors={['#c4edce', '#d9d9ff']} label="План" />
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-body-text" aria-label="Обозначения графика">
+          <LegendPair colors={['var(--theme-plan-green, #c4edce)', 'var(--theme-plan-purple, #d9d9ff)']} label="План" />
           <LegendPair colors={['#79d88c', '#a5a3ff']} label="Норма" />
 
           <span title="Жёлтый — превышение до 20%, розовый — более 20%">
@@ -209,20 +209,20 @@ export function TaskHoursChart({
           </span>
 
           <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-            <i className="block size-3 rounded-[3px] border border-dashed border-[#a6b2aa]" aria-hidden="true" />
+            <i className="block size-3 rounded-[3px] border border-dashed border-[color:var(--theme-line,#a6b2aa)]" aria-hidden="true" />
             Запланировано
           </span>
         </div>
       </header>
 
       {!redmineAvailable ? (
-        <p className="mt-5 text-sm text-[#748079]">Подключите Redmine, чтобы видеть трудозатраты.</p>
+        <p className="mt-5 text-sm text-caption">Подключите Redmine, чтобы видеть трудозатраты.</p>
       ) : groups.length === 0 ? (
-        <p className="mt-5 text-sm text-[#748079]">Нет загруженных задач и спринтов.</p>
+        <p className="mt-5 text-sm text-caption">Нет загруженных задач и спринтов.</p>
       ) : (
         <div className="mt-6 flex min-w-0 gap-2">
           <div
-            className="mt-[26px] flex w-10 shrink-0 flex-col justify-between text-right text-[11px] text-[#87938c]"
+            className="mt-[26px] flex w-10 shrink-0 flex-col justify-between text-right text-[11px] text-[color:var(--theme-muted,#87938c)]"
             style={{height: CHART_HEIGHT}}
             aria-hidden="true"
           >
@@ -243,8 +243,8 @@ export function TaskHoursChart({
                 const sprint = group.sprint
                 const selected = sprint !== null && selectedPeriod === String(sprint.number)
                 const purple = sprint !== null && sprint.number % 2 === 0
-                const background = sprint === null ? '#f2f4f3' : purple ? '#eeefff' : '#e8f7ed'
-                const planColor = purple ? '#d9d9ff' : '#c4edce'
+                const background = sprint === null ? 'var(--theme-field, #f2f4f3)' : purple ? 'var(--theme-purple, #eeefff)' : 'var(--theme-active, #e8f7ed)'
+                const planColor = purple ? 'var(--theme-plan-purple, #d9d9ff)' : 'var(--theme-plan-green, #c4edce)'
                 const normalColor = purple ? '#a5a3ff' : '#79d88c'
                 const normalEdge = purple ? '#7165f5' : '#22b947'
 
@@ -277,7 +277,7 @@ export function TaskHoursChart({
                     <div className="flex justify-center px-2 pt-3">
                       {group.tasks.length === 0 ? (
                         <div
-                          className="flex w-[136px] items-center justify-center px-3 text-center text-xs text-[#748079]"
+                          className="flex w-[136px] items-center justify-center px-3 text-center text-xs text-caption"
                           style={{height: CHART_HEIGHT + 24}}
                         >
                           Нет загруженных задач
@@ -307,15 +307,15 @@ export function TaskHoursChart({
                             aria-label={description}
                           >
                             <div
-                              className="relative border-0 border-y border-dashed border-[#cbdace]"
+                              className="relative border-0 border-y border-dashed border-[color:var(--theme-line,#cbdace)]"
                               style={{height: CHART_HEIGHT}}
                               aria-hidden="true"
                             >
-                              <div className="absolute inset-x-0 top-1/2 border-0 border-t border-dashed border-[#cbdace]" />
+                              <div className="absolute inset-x-0 top-1/2 border-0 border-t border-dashed border-[color:var(--theme-line,#cbdace)]" />
 
                               <div className="relative mx-auto h-full" style={{width: PLAN_WIDTH}}>
                                 {task.estimated_hours === null ? (
-                                  <span className="absolute inset-x-0 bottom-1 text-center text-xs text-[#87938c]">—</span>
+                                  <span className="absolute inset-x-0 bottom-1 text-center text-xs text-[color:var(--theme-muted,#87938c)]">—</span>
                                 ) : estimateHeight > 0 ? (
                                   <a
                                     href={issueUrl ?? undefined}
@@ -328,7 +328,7 @@ export function TaskHoursChart({
                                       event.stopPropagation()
                                       setTooltip(null)
                                     }}
-                                    className={`absolute inset-x-0 bottom-0 z-10 block rounded-t-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22bf45] ${issueUrl ? 'cursor-pointer' : 'cursor-default'} ${plannedTask ? 'border border-dashed border-[#a6b2aa]' : ''}`}
+                                    className={`absolute inset-x-0 bottom-0 z-10 block rounded-t-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22bf45] ${issueUrl ? 'cursor-pointer' : 'cursor-default'} ${plannedTask ? 'border border-dashed border-[color:var(--theme-line,#a6b2aa)]' : ''}`}
                                     style={{
                                       height: `${estimateHeight}%`,
                                       backgroundColor: plannedTask ? 'transparent' : planColor,
@@ -360,7 +360,7 @@ export function TaskHoursChart({
                               </div>
                             </div>
 
-                            <span className="block pt-1.5 text-center text-[11px] text-[#748079]" aria-hidden="true">
+                            <span className="block pt-1.5 text-center text-[11px] text-caption" aria-hidden="true">
                               {task.id}
                             </span>
                           </div>
@@ -377,11 +377,11 @@ export function TaskHoursChart({
                           setTooltip(null)
                           onSelectSprint(sprint.number)
                         }}
-                        className="mt-auto flex w-full cursor-pointer flex-col items-center gap-1 rounded-b-xl border-0 bg-transparent px-3 py-3 text-[#18201c] shadow-none after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-[-2px] focus-visible:after:outline-[#22bf45]"
+                        className="mt-auto flex w-full cursor-pointer flex-col items-center gap-1 rounded-b-xl border-0 bg-transparent px-3 py-3 text-foreground shadow-none after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-[-2px] focus-visible:after:outline-[#22bf45]"
                       >
                         <strong className="text-sm">Спринт {sprint.number}</strong>
                         <span className="text-xs">{formatDate(sprint.start)} — {formatDate(sprint.end)}</span>
-                        <span className="text-[11px] text-[#748079]">{caption}</span>
+                        <span className="text-[11px] text-caption">{caption}</span>
                       </button>
                     ) : (
                       <div className="mt-auto px-3 py-3 text-center text-xs">Без спринта</div>

@@ -1,9 +1,9 @@
 .panel {
   min-width: 0;
   padding: 20px;
-  border: 1px solid #e3e8e5;
+  border: 1px solid var(--theme-line, #e3e8e5);
   border-radius: 16px;
-  background: #fff;
+  background: var(--theme-panel, #fff);
 }
 
 .panel h2,
@@ -30,7 +30,7 @@
 
 .note {
   margin: 6px 0 0;
-  color: #748079;
+  color: var(--theme-muted, #748079);
   font-size: 12px;
   line-height: 1.5;
 }
@@ -73,15 +73,15 @@
 .sprint {
   min-width: 0;
   padding: 16px;
-  border: 1px solid #e9edea;
+  border: 1px solid var(--theme-line, #e9edea);
   border-radius: 12px;
 }
 
 .partial {
   padding: 4px 8px;
   border-radius: 12px;
-  background: #fff5df;
-  color: #815d12;
+  background: var(--theme-amber, #fff5df);
+  color: var(--theme-warning, #815d12);
   font-size: 11px;
 }
 
@@ -103,7 +103,7 @@
   height: 14px;
   overflow: hidden;
   border-radius: 7px;
-  background: #f0f3f1;
+  background: var(--theme-field, #f0f3f1);
 }
 
 .planBar,
@@ -116,8 +116,8 @@
   margin: 16px 0 0;
   padding: 12px;
   border-radius: 10px;
-  background: #fff5df;
-  color: #815d12;
+  background: var(--theme-amber, #fff5df);
+  color: var(--theme-warning, #815d12);
   font-size: 12px;
   line-height: 1.5;
 }

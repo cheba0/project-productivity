@@ -62,18 +62,18 @@ export function DeleteProjectDialog({projectId, projectName, open, onClose}: Del
     <Dialog open={open} onOpenChange={(nextOpen) => {
       if (!nextOpen) close()
     }}>
-      <DialogContent className="rounded-2xl bg-white p-5 text-[#18201c] sm:max-w-[440px]">
+      <DialogContent className="rounded-2xl bg-card p-5 text-foreground sm:max-w-[440px]">
         <DialogHeader className="text-left">
           <DialogTitle className="text-base font-bold">Удалить проект?</DialogTitle>
 
-          <DialogDescription className="text-xs leading-relaxed text-[#748079]">
+          <DialogDescription className="text-xs leading-relaxed text-caption">
             Проект «{projectName}» и все его данные будут удалены без возможности восстановления.
           </DialogDescription>
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="grid gap-4" aria-busy={deleting}>
           <div className="grid gap-2">
-            <Label htmlFor={inputId} className="text-xs font-normal text-[#58655e]">
+            <Label htmlFor={inputId} className="text-xs font-normal text-[color:var(--theme-text,#58655e)]">
               Для подтверждения введите точное название проекта
             </Label>
 
@@ -84,16 +84,16 @@ export function DeleteProjectDialog({projectId, projectName, open, onClose}: Del
                 setError(null)
               }}
               placeholder="Название проекта" autoComplete="off" spellCheck={false}
-              disabled={deleting} required className="h-9 bg-white"
+              disabled={deleting} required className="h-9 bg-card"
             />
           </div>
 
-          {error && <p role="alert" className="text-xs text-[#b42318]">{error}</p>}
+          {error && <p role="alert" className="text-xs text-[color:var(--theme-danger,#b42318)]">{error}</p>}
 
           <div className="flex justify-end gap-2">
             <Button
               type="submit" variant="outline" disabled={!confirmed || deleting}
-              className="border-[#22bf45] bg-[#e6f7eb] text-[#18201c] hover:bg-[#d8f2df]"
+              className="border-[#22bf45] bg-soft-green text-foreground hover:bg-[var(--theme-active,#d8f2df)]"
             >
               {deleting ? 'Удаляем…' : 'Удалить проект'}
             </Button>

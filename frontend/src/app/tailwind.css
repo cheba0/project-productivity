@@ -4,32 +4,46 @@
 @import "tailwindcss/utilities.css" layer(utilities);
 @import "tw-animate-css";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme inline {
-  --color-background: #ffffff;
-  --color-foreground: #18201c;
+  --color-field: var(--theme-field, #fff);
+  --color-chrome: var(--theme-chrome, #fff);
+  --color-panel-border: var(--theme-line, #e3e8e5);
+  --color-divider: var(--theme-line, #edf0ee);
+  --color-control-border: var(--theme-line, #d6ded8);
+  --color-caption: var(--theme-muted, #748079);
+  --color-subtle: var(--theme-muted, #859088);
+  --color-body-text: var(--theme-text, #46524b);
+  --color-control-text: var(--theme-text, #59665f);
+  --color-soft-green: var(--theme-active, #e6f7eb);
+  --color-canvas: var(--theme-canvas, #f4f6f5);
 
-  --color-card: #ffffff;
-  --color-card-foreground: #18201c;
+  --color-background: var(--theme-panel, #ffffff);
+  --color-foreground: var(--theme-text, #18201c);
 
-  --color-popover: #ffffff;
-  --color-popover-foreground: #18201c;
+  --color-card: var(--theme-panel, #ffffff);
+  --color-card-foreground: var(--theme-text, #18201c);
 
-  --color-primary: #16852f;
-  --color-primary-foreground: #ffffff;
+  --color-popover: var(--theme-panel, #ffffff);
+  --color-popover-foreground: var(--theme-text, #18201c);
 
-  --color-secondary: #e7f7ec;
-  --color-secondary-foreground: #18201c;
+  --color-primary: var(--theme-active, #16852f);
+  --color-primary-foreground: var(--theme-text, #ffffff);
 
-  --color-muted: #f3f6f4;
-  --color-muted-foreground: #68756e;
+  --color-secondary: var(--theme-active, #e7f7ec);
+  --color-secondary-foreground: var(--theme-text, #18201c);
 
-  --color-accent: #e7f7ec;
-  --color-accent-foreground: #18201c;
+  --color-muted: var(--theme-field, #f3f6f4);
+  --color-muted-foreground: var(--theme-muted, #68756e);
 
-  --color-destructive: #c62844;
-  --color-border: #dce0dd;
-  --color-input: #cbd4ce;
-  --color-ring: #22bf45;
+  --color-accent: var(--theme-active, #e7f7ec);
+  --color-accent-foreground: var(--theme-text, #18201c);
+
+  --color-destructive: var(--theme-danger, #c62844);
+  --color-border: var(--theme-line, #dce0dd);
+  --color-input: var(--theme-line, #cbd4ce);
+  --color-ring: var(--theme-green, #22bf45);
 
   --radius-sm: 6px;
   --radius-md: 8px;

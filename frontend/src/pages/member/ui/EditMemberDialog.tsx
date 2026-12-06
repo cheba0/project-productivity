@@ -106,8 +106,8 @@ export function EditMemberDialog({
   }
 
   const fieldClass = 'grid gap-2'
-  const labelClass = 'text-xs font-normal text-[#748079]'
-  const inputClass = 'h-9 rounded-md bg-white'
+  const labelClass = 'text-xs font-normal text-caption'
+  const inputClass = 'h-9 rounded-md bg-card'
 
   return (
     <Dialog
@@ -116,7 +116,7 @@ export function EditMemberDialog({
         if (!open && !submitting.current) onClose()
       }}
     >
-      <DialogContent className="max-h-[90dvh] overflow-y-auto rounded-2xl bg-white p-5 text-[#18201c] sm:max-w-[520px]">
+      <DialogContent className="max-h-[90dvh] overflow-y-auto rounded-2xl bg-card p-5 text-foreground sm:max-w-[520px]">
         <DialogHeader className="text-left">
           <DialogTitle>Личные данные</DialogTitle>
           <DialogDescription className="sr-only">
@@ -133,7 +133,7 @@ export function EditMemberDialog({
               id={`${prefix}-name`}
               value={profile.name || 'Имя ещё не получено'}
               disabled
-              className="h-9 bg-[#eef2ef]"
+              className="h-9 bg-[var(--theme-field,#eef2ef)]"
             />
           </div>
 
@@ -146,7 +146,7 @@ export function EditMemberDialog({
                 id={`${prefix}-email`}
                 value={profile.email}
                 disabled
-                className="h-9 bg-[#eef2ef]"
+                className="h-9 bg-[var(--theme-field,#eef2ef)]"
               />
             </div>
 
@@ -255,7 +255,7 @@ export function EditMemberDialog({
             </fieldset>
           </div>
 
-          <p className="text-xs leading-relaxed text-[#748079]">
+          <p className="text-xs leading-relaxed text-caption">
             GitLab-email используется для поиска коммитов.
             Redmine ID — для задач и трудозатрат.
             Пустой Redmine ID удалит привязку; пустой GitLab-email
@@ -263,7 +263,7 @@ export function EditMemberDialog({
           </p>
 
           {error && (
-            <p role="alert" className="text-sm text-[#b42318]">
+            <p role="alert" className="text-sm text-[color:var(--theme-danger,#b42318)]">
               {error}
             </p>
           )}
@@ -273,7 +273,7 @@ export function EditMemberDialog({
               type="submit"
               variant="outline"
               disabled={saving}
-              className="border-[#22bf45] bg-[#e6f7eb] text-[#18201c] hover:bg-[#d8f2df]"
+              className="border-[#22bf45] bg-soft-green text-foreground hover:bg-[var(--theme-active,#d8f2df)]"
             >
               {saving ? 'Сохраняем…' : 'Сохранить'}
             </Button>

@@ -81,7 +81,7 @@ export function ActivityPeriodPicker({
         <Button
           type="button"
           variant="outline"
-          className="h-9 min-w-[172px] justify-between gap-4 rounded-lg bg-white text-xs font-normal"
+          className="h-9 min-w-[172px] justify-between gap-4 rounded-lg bg-card text-xs font-normal"
           aria-label={`Период карты активности: ${periodLabel(value)}`}
         >
           {periodLabel(value)}
@@ -92,7 +92,7 @@ export function ActivityPeriodPicker({
       <PopoverContent
         align="end"
         sideOffset={6}
-        className="w-[268px] rounded-xl border-[#cbd4ce] bg-white p-3 text-[#18201c] shadow-xl"
+        className="w-[268px] rounded-xl border-input bg-card p-3 text-foreground shadow-xl"
       >
         <div className="mb-3 flex items-center justify-between">
           <Button
@@ -147,9 +147,9 @@ export function ActivityPeriodPicker({
                 aria-pressed={selected}
                 className="h-9 rounded-lg text-xs"
                 style={{
-                    backgroundColor: selected ? '#e6f7eb' : '#ffffff',
-                    borderColor: selected ? '#22bf45' : '#e1e7e3',
-                    color: '#18201c',
+                    backgroundColor: selected ? 'var(--theme-active, #e6f7eb)' : 'var(--theme-panel, #ffffff)',
+                    borderColor: selected ? 'var(--theme-selected, #22bf45)' : 'var(--theme-line, #e1e7e3)',
+                    color: 'var(--theme-text, #18201c)',
                     fontWeight: selected ? 600 : 400,
                 }}
                 onClick={() => select(monthValue)}
@@ -160,7 +160,7 @@ export function ActivityPeriodPicker({
           })}
         </div>
 
-        <div className="mt-3 border-0 border-t border-solid border-[#e5eae7] pt-2">
+        <div className="mt-3 border-0 border-t border-solid border-[color:var(--theme-line,#e5eae7)] pt-2">
           <Button
             type="button"
             variant="ghost"
@@ -175,8 +175,8 @@ export function ActivityPeriodPicker({
               className={[
                 'flex size-4 items-center justify-center rounded border border-solid text-[11px]',
                 value === 'all'
-                  ? 'border-[#22bf45] bg-[#e6f7eb] text-[#16852f]'
-                  : 'border-[#a6afaa] bg-white',
+                  ? 'border-[#22bf45] bg-soft-green text-[color:var(--theme-green,#16852f)]'
+                  : 'border-[color:var(--theme-line,#a6afaa)] bg-card',
               ].join(' ')}
             >
               {value === 'all' ? '✓' : ''}

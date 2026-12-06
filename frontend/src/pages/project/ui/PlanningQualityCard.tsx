@@ -23,7 +23,7 @@ const categories = [
   {key: 'normal', label: 'Норма', color: '#79d88c'},
   {key: 'warning', label: 'Внимание', color: '#ffd166'},
   {key: 'error', label: 'Ошибка планирования', color: '#ff9daf'},
-  {key: 'planned', label: 'Запланировано', color: '#dfe5e1'},
+  {key: 'planned', label: 'Запланировано', color: 'var(--theme-track, #dfe5e1)'},
 ] as const
 
 type Category = (typeof categories)[number]['key']
@@ -102,9 +102,9 @@ export function PlanningQualityCard({
 
   if (!redmineAvailable) {
     return (
-      <section className="min-w-0 rounded-2xl border border-solid border-[#e3e8e5] bg-white p-5">
+      <section className="min-w-0 rounded-2xl border border-solid border-panel-border bg-card p-5">
         <h2 className="m-0 text-[15px] font-bold">Качество планирования</h2>
-        <p className="mt-3 text-xs text-[#748079]">Подключите Redmine, чтобы видеть показатели.</p>
+        <p className="mt-3 text-xs text-caption">Подключите Redmine, чтобы видеть показатели.</p>
       </section>
     )
   }
@@ -117,7 +117,7 @@ export function PlanningQualityCard({
     return `${category.color} ${start}% ${position}%`
   })
 
-  const background = quality.total > 0 ? `conic-gradient(${stops.join(', ')})` : '#edf0ee'
+  const background = quality.total > 0 ? `conic-gradient(${stops.join(', ')})` : 'var(--theme-track, #edf0ee)'
   const currentPercent = quality.normalCompletedPercent
   const previousPercent = currentComparison?.percent ?? null
   const difference = currentPercent !== null && previousPercent !== null
@@ -143,7 +143,7 @@ export function PlanningQualityCard({
         </span>
       )
     } else if (difference !== null) {
-      const color = difference > 0 ? 'text-[#169c39]' : difference < 0 ? 'text-[#d95770]' : 'text-[#59665f]'
+      const color = difference > 0 ? 'text-[color:var(--theme-green,#169c39)]' : difference < 0 ? 'text-[color:var(--theme-danger,#d95770)]' : 'text-control-text'
 
       comparisonContent = (
         <span>
@@ -158,27 +158,27 @@ export function PlanningQualityCard({
   }
 
   return (
-    <section className="min-w-0 rounded-2xl border border-solid border-[#e3e8e5] bg-white p-5 shadow-sm">
+    <section className="min-w-0 rounded-2xl border border-solid border-panel-border bg-card p-5 shadow-sm">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <h2 className="m-0 text-base font-bold leading-snug">Качество планирования</h2>
-          <p className="mt-1 text-[13px] leading-snug text-[#748079]">
+          <p className="mt-1 text-[13px] leading-snug text-caption">
             Нажмите на спринт на графике
           </p>
         </div>
 
-        <span className="shrink-0 rounded-full border border-solid border-[#d6ded8] px-3 py-1.5 text-xs">
+        <span className="shrink-0 rounded-full border border-solid border-control-border px-3 py-1.5 text-xs">
           {periodLabel}
         </span>
       </header>
 
       <div className="flex justify-center py-6">
         <div className="grid size-[196px] place-items-center rounded-full" style={{background}}>
-          <div className="flex size-[132px] flex-col items-center justify-center rounded-full bg-white p-3 text-center">
-            <strong className="text-[36px] leading-tight text-[#18201c]">
+          <div className="flex size-[132px] flex-col items-center justify-center rounded-full bg-card p-3 text-center">
+            <strong className="text-[36px] leading-tight text-foreground">
               {percent(currentPercent)}
             </strong>
-            <span className="mt-1 text-xs leading-snug text-[#748079]">
+            <span className="mt-1 text-xs leading-snug text-caption">
               {currentPercent === null ? 'Нет данных о выполненных' : 'выполненных в норме'}
             </span>
           </div>
@@ -201,7 +201,7 @@ export function PlanningQualityCard({
 
             return (
               <tr key={category.key}>
-                <th scope="row" className="border-0 border-t border-solid border-[#edf0ee] py-3 text-left font-normal">
+                <th scope="row" className="border-0 border-t border-solid border-divider py-3 text-left font-normal">
                   <span
                     className="mr-2 inline-block size-3 rounded-[3px]"
                     style={{backgroundColor: category.color}}
@@ -209,10 +209,10 @@ export function PlanningQualityCard({
                   />
                   {category.label}
                 </th>
-                <td className="border-0 border-t border-solid border-[#edf0ee] py-3 pl-3 text-right font-semibold">
+                <td className="border-0 border-t border-solid border-divider py-3 pl-3 text-right font-semibold">
                   {count}
                 </td>
-                <td className="border-0 border-t border-solid border-[#edf0ee] py-3 pl-3 text-right text-[#748079]">
+                <td className="border-0 border-t border-solid border-divider py-3 pl-3 text-right text-caption">
                   {percent(share)}
                 </td>
               </tr>
@@ -223,7 +223,7 @@ export function PlanningQualityCard({
 
       {isSprint && (
         <div
-          className="mt-4 flex min-h-11 items-center rounded-xl bg-[#f4f6f5] px-4 py-3 text-[13px] leading-relaxed text-[#59665f]"
+          className="mt-4 flex min-h-11 items-center rounded-xl bg-canvas px-4 py-3 text-[13px] leading-relaxed text-control-text"
           role="status"
         >
           {comparisonContent}

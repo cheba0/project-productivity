@@ -1,14 +1,13 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { X } from 'lucide-react'
 
+import { getTheme, selectTheme, type Theme } from '../../../app/theme'
 import styles from './SettingsDialog.module.css'
 
 interface SettingsDialogProps {
   open: boolean
   onClose: () => void
 }
-
-type Theme = 'light' | 'dark' | 'system'
 
 const themes: { value: Theme; label: string }[] = [
   { value: 'light', label: 'Светлая' },
@@ -24,7 +23,7 @@ export function SettingsDialog({
   const titleId = useId()
   const themeHintId = useId()
 
-  const [theme, setTheme] = useState<Theme>('light')
+  const [theme, setTheme] = useState(getTheme)
 
   useEffect(() => {
     const dialog = dialogRef.current
@@ -105,7 +104,10 @@ export function SettingsDialog({
               }
               type="button"
               aria-pressed={theme === item.value}
-              onClick={() => setTheme(item.value)}
+              onClick={() => {
+                selectTheme(item.value)
+                setTheme(item.value)
+              }}
             >
               {item.label}
             </button>

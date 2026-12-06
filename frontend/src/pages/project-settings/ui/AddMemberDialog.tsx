@@ -85,7 +85,7 @@ export function AddMemberDialog({
         }
       }}
     >
-      <DialogContent className="gap-0 rounded-2xl bg-white p-5 text-[#18201c] sm:max-w-[360px]">
+      <DialogContent className="gap-0 rounded-2xl bg-card p-5 text-foreground sm:max-w-[360px]">
         <DialogHeader className="text-left">
           <DialogTitle className="text-base font-bold">
             Добавить участника
@@ -100,7 +100,7 @@ export function AddMemberDialog({
           <div className="grid gap-2">
             <Label
               htmlFor={emailId}
-              className="text-xs font-normal text-[#748079]"
+              className="text-xs font-normal text-caption"
             >
               Почта студента
             </Label>
@@ -113,14 +113,14 @@ export function AddMemberDialog({
               maxLength={255}
               required
               disabled={saving}
-              className="h-9 rounded-md bg-white text-sm"
+              className="h-9 rounded-md bg-card text-sm"
             />
           </div>
 
           <div className="grid gap-2">
             <Label
               htmlFor={roleId}
-              className="text-xs font-normal text-[#748079]"
+              className="text-xs font-normal text-caption"
             >
               Роль
             </Label>
@@ -133,16 +133,16 @@ export function AddMemberDialog({
               maxLength={100}
               required
               disabled={saving}
-              className="h-9 rounded-md bg-white text-sm"
+              className="h-9 rounded-md bg-card text-sm"
             />
           </div>
 
-          <p className="text-xs leading-relaxed text-[#748079]">
+          <p className="text-xs leading-relaxed text-caption">
             Ссылки и токены на GitLab и Redmine студент добавит сам в своём профиле
           </p>
 
           {error && (
-            <p role="alert" className="text-sm text-[#b42318]">
+            <p role="alert" className="text-sm text-[color:var(--theme-danger,#b42318)]">
               {error}
             </p>
           )}
@@ -152,7 +152,7 @@ export function AddMemberDialog({
               type="submit"
               disabled={saving}
               variant="outline"
-              className="h-9 border-[#22bf45] bg-[#e6f7eb] text-[#18201c] hover:bg-[#d8f2df]"
+              className="h-9 border-[#22bf45] bg-soft-green text-foreground hover:bg-[var(--theme-active,#d8f2df)]"
             >
               {saving ? 'Добавляем…' : 'Добавить'}
             </Button>
@@ -165,7 +165,7 @@ export function AddMemberDialog({
                 setError(null)
                 onClose()
               }}
-              className="h-9 bg-white"
+              className="h-9 bg-card"
             >
               Отмена
             </Button>

@@ -93,7 +93,7 @@ export function Sidebar({
           <span>Проекты</span>
 
           {email && (
-            <span className="ml-auto flex items-center text-xs text-[#58655e]">
+            <span className="ml-auto flex items-center text-xs text-[color:var(--theme-text,#58655e)]">
               {!currentResult ? (
                 <span role="status" aria-label="Загрузка количества проектов">
                   <LoaderCircle size={14} className="animate-spin" aria-hidden="true" />

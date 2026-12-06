@@ -9,7 +9,7 @@
 
 .titleRow h1 {
   margin: 0 0 5px;
-  color: #151c18;
+  color: var(--theme-text, #151c18);
   font-size: 24px;
   font-weight: 750;
   line-height: 1.2;
@@ -17,7 +17,7 @@
 
 .subtitle {
   margin: 0;
-  color: #7c8781;
+  color: var(--theme-muted, #7c8781);
   font-size: 12px;
   line-height: 1.5;
 }
@@ -36,11 +36,11 @@
   min-height: 34px;
   padding: 7px 15px;
 
-  border: 1px solid #d0d8d3;
+  border: 1px solid var(--theme-line, #d0d8d3);
   border-radius: 999px;
-  background: #fff;
+  background: var(--theme-panel, #fff);
 
-  color: #253029;
+  color: var(--theme-text, #253029);
   font: inherit;
   font-size: 12px;
   white-space: nowrap;
@@ -49,13 +49,13 @@
 
 .filter:hover {
   border-color: #22bf45;
-  background: #f3faf5;
+  background: var(--theme-active, #f3faf5);
 }
 
 .selected {
   border-color: #22bf45;
-  background: #22bf45;
-  color: #fff;
+  background: var(--theme-selected, #22bf45);
+  color: var(--theme-ink, #fff);
   font-weight: 650;
 }
 
@@ -78,11 +78,11 @@
   min-height: 268px;
   padding: 24px 16px;
 
-  border: 1px dashed #bdcbc2;
+  border: 1px dashed var(--theme-line, #bdcbc2);
   border-radius: 16px;
-  background: #f9fbfa;
+  background: var(--theme-canvas, #f9fbfa);
 
-  color: #46524b;
+  color: var(--theme-text, #46524b);
   text-align: center;
   text-decoration: none;
 
@@ -93,7 +93,7 @@
 
 .newProject:hover {
   border-color: #22bf45;
-  background: #eff9f2;
+  background: var(--theme-active, #eff9f2);
 }
 
 .newProjectIcon {
@@ -103,8 +103,8 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: #e6f7eb;
-  color: #16ac3d;
+  background: var(--theme-active, #e6f7eb);
+  color: var(--theme-green, #16ac3d);
 }
 
 .newProjectTitle {
@@ -113,7 +113,7 @@
 }
 
 .newProject small {
-  color: #859088;
+  color: var(--theme-muted, #859088);
   font-size: 11px;
   line-height: 1.5;
 }
@@ -127,19 +127,19 @@
 
 .message {
   padding: 20px 0;
-  color: #66736b;
+  color: var(--theme-muted, #66736b);
   line-height: 1.5;
 }
 
 .analyticsSection {
   margin-top: 32px;
   padding-top: 24px;
-  border-top: 1px solid #dde5df;
+  border-top: 1px solid var(--theme-line, #dde5df);
 }
 
 .analyticsSection h2 {
   margin: 0 0 5px;
-  color: #18201c;
+  color: var(--theme-text, #18201c);
   font-size: 20px;
 }
 

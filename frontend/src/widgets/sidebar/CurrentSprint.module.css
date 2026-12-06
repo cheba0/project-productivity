@@ -2,20 +2,20 @@
   min-width: 0;
   margin-bottom: 16px;
   padding: 12px;
-  border: 1px solid #e3e8e5;
+  border: 1px solid var(--theme-line, #e3e8e5);
   border-radius: 14px;
-  background: #f9fbfa;
+  background: var(--theme-canvas, #f9fbfa);
 }
 
 .caption {
   margin: 0 0 8px;
-  color: #748079;
+  color: var(--theme-muted, #748079);
   font-size: 11px;
 }
 
 .title {
   display: block;
-  color: #18201c;
+  color: var(--theme-text, #18201c);
   font-size: 12px;
   font-weight: 700;
   line-height: 1.5;
@@ -23,7 +23,7 @@
 
 .note {
   margin: 7px 0 0;
-  color: #748079;
+  color: var(--theme-muted, #748079);
   font-size: 11px;
   line-height: 1.5;
   overflow-wrap: anywhere;
@@ -38,22 +38,22 @@
   overflow: hidden;
   border: 0;
   border-radius: 999px;
-  background: #e6ebe8;
+  background: var(--theme-track, #e6ebe8);
 }
 
 .progress::-webkit-progress-bar {
   border-radius: 999px;
-  background: #e6ebe8;
+  background: var(--theme-track, #e6ebe8);
 }
 
 .progress::-webkit-progress-value {
   border-radius: 999px;
-  background: #22bf45;
+  background: var(--theme-selected, #22bf45);
 }
 
 .progress::-moz-progress-bar {
   border-radius: 999px;
-  background: #22bf45;
+  background: var(--theme-selected, #22bf45);
 }
 
 .retry {
@@ -61,7 +61,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: #16852f;
+  color: var(--theme-green, #16852f);
   font: inherit;
   font-size: 11px;
   text-decoration: underline;

@@ -175,7 +175,7 @@ export function MemberActivityPanel({
     result?.key === requestKey ? result : null
 
   return (
-    <section className="flex min-w-0 flex-col gap-4 rounded-2xl border border-solid border-[#e3e8e5] bg-white p-5">
+    <section className="flex min-w-0 flex-col gap-4 rounded-2xl border border-solid border-panel-border bg-card p-5">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="m-0 text-sm font-bold">
           Карта активности · GitLab и Redmine
@@ -188,12 +188,12 @@ export function MemberActivityPanel({
       </header>
 
       {!current ? (
-        <p role="status" className="py-6 text-sm text-[#748079]">
+        <p role="status" className="py-6 text-sm text-caption">
           Загружаем историю активности…
         </p>
       ) : current.error ? (
         <div role="alert" className="grid justify-items-start gap-3 py-4">
-          <p className="text-sm text-[#748079]">
+          <p className="text-sm text-caption">
             {current.error}
           </p>
 
@@ -209,7 +209,7 @@ export function MemberActivityPanel({
       ) : current.data ? (
         <>
           {current.notice && (
-            <p className="text-xs text-[#748079]">
+            <p className="text-xs text-caption">
               {current.notice}
             </p>
           )}

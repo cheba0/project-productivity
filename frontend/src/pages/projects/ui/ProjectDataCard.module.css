@@ -10,10 +10,10 @@
   min-height: 268px;
   padding: 18px;
 
-  border: 1px solid #e1e7e3;
+  border: 1px solid var(--theme-line, #e1e7e3);
   border-radius: 16px;
-  background: #fff;
-  color: #18201c;
+  background: var(--theme-panel, #fff);
+  color: var(--theme-text, #18201c);
 
   box-shadow: 0 1px 3px rgb(20 40 28 / 4%);
   transition:
@@ -22,7 +22,7 @@
 }
 
 .card:hover {
-  border-color: #c5d9cc;
+  border-color: var(--theme-line, #c5d9cc);
   box-shadow: 0 4px 14px rgb(20 40 28 / 7%);
 }
 
@@ -75,15 +75,15 @@
   width: 29px;
   height: 29px;
 
-  border: 1px solid #ced8d1;
+  border: 1px solid var(--theme-line, #ced8d1);
   border-radius: 8px;
-  background: #fff;
-  color: #728078;
+  background: var(--theme-panel, #fff);
+  color: var(--theme-muted, #728078);
 }
 
 .settings:hover {
-  background: #edf7f0;
-  color: #169a37;
+  background: var(--theme-active, #edf7f0);
+  color: var(--theme-green, #169a37);
 }
 
 .badge {
@@ -93,7 +93,7 @@
   max-width: 100%;
   padding: 5px 10px;
 
-  border: 1px solid #d3dcd6;
+  border: 1px solid var(--theme-line, #d3dcd6);
   border-radius: 999px;
 
   font-size: 11px;
@@ -110,7 +110,7 @@
 }
 
 .dot[data-color='green'] {
-  background: #22bf45;
+  background: var(--theme-selected, #22bf45);
 }
 
 .dot[data-color='yellow'] {
@@ -126,7 +126,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 7px;
-  color: #7c8781;
+  color: var(--theme-muted, #7c8781);
   font-size: 11px;
 }
 
@@ -143,11 +143,11 @@
   height: 26px;
   box-sizing: border-box;
 
-  border: 2px solid #fff;
+  border: 2px solid var(--theme-line, #fff);
   border-radius: 50%;
-  background: #c9efd3;
+  background: var(--theme-active, #c9efd3);
 
-  color: #29372e;
+  color: var(--theme-text, #29372e);
   font-size: 9px;
   font-weight: 700;
 }
@@ -157,11 +157,11 @@
 }
 
 .avatar[data-color='1'] {
-  background: #dedfff;
+  background: var(--theme-purple, #dedfff);
 }
 
 .avatar[data-color='2'] {
-  background: #ffe0e8;
+  background: var(--theme-rose, #ffe0e8);
 }
 
 .sources {
@@ -176,7 +176,7 @@
   gap: 8px;
   margin: 0;
 
-  color: #56635b;
+  color: var(--theme-text, #56635b);
   font-size: 12px;
   line-height: 1.5;
 }
@@ -202,13 +202,13 @@
 }
 
 .deadline {
-  color: #7c8781;
+  color: var(--theme-muted, #7c8781);
   font-size: 11px;
 }
 
 .percentage {
   flex-shrink: 0;
-  color: #18201c;
+  color: var(--theme-text, #18201c);
   font-size: 12px;
   font-weight: 700;
 }
@@ -221,7 +221,7 @@
   overflow: hidden;
   border: 0;
   border-radius: 999px;
-  background: #e6ebe8;
+  background: var(--theme-track, #e6ebe8);
 }
 
 .progress {
@@ -230,17 +230,17 @@
 
 .progress::-webkit-progress-bar {
   border-radius: 999px;
-  background: #e6ebe8;
+  background: var(--theme-track, #e6ebe8);
 }
 
 .progress::-webkit-progress-value {
   border-radius: 999px;
-  background: #22bf45;
+  background: var(--theme-selected, #22bf45);
 }
 
 .progress::-moz-progress-bar {
   border-radius: 999px;
-  background: #22bf45;
+  background: var(--theme-selected, #22bf45);
 }
 
 .errorBlock {
@@ -250,7 +250,7 @@
 
 .error {
   margin: 0;
-  color: #b42318;
+  color: var(--theme-danger, #b42318);
   font-size: 12px;
   line-height: 1.5;
   overflow-wrap: anywhere;
@@ -262,11 +262,11 @@
   justify-self: start;
 
   padding: 7px 10px;
-  border: 1px solid #d0d8d3;
+  border: 1px solid var(--theme-line, #d0d8d3);
   border-radius: 8px;
-  background: #fff;
+  background: var(--theme-panel, #fff);
 
-  color: #46524b;
+  color: var(--theme-text, #46524b);
   font: inherit;
   font-size: 12px;
   cursor: pointer;
@@ -286,7 +286,7 @@
 .archivedCard {
   min-height: 280px;
   gap: 14px;
-  background: #f6f8f7;
+  background: var(--theme-panel, #f6f8f7);
   box-shadow: 0 1px 2px rgb(20 40 28 / 3%);
 }
 
@@ -299,11 +299,11 @@
 }
 
 .archivedCard .badge {
-  background: #fff;
+  background: var(--theme-panel, #fff);
 }
 
 .archivedCard .avatar {
-  border-color: #f6f8f7;
+  border-color: var(--theme-line, #f6f8f7);
 }
 
 .archiveDetails {
@@ -314,7 +314,7 @@
 
 .archiveDetails p {
   margin: 0;
-  color: #56635b;
+  color: var(--theme-text, #56635b);
   font-size: 12px;
   line-height: 1.5;
 }
@@ -328,7 +328,7 @@
 }
 
 .periodNote {
-  color: #859088;
+  color: var(--theme-muted, #859088);
   font-size: 10px;
   line-height: 1.4;
 }

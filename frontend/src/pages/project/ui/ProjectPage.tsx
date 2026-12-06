@@ -587,7 +587,7 @@ function ProjectDashboardPage({
                                 href={redmineIssueUrl(project.redmine_url, task.id)!}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-inherit no-underline hover:text-[#169a37] hover:underline"
+                                className="text-inherit no-underline hover:text-[color:var(--theme-green,#169a37)] hover:underline"
                                 aria-label={`Открыть задачу ${task.id} в Redmine в новой вкладке`}
                               >
                                 #{task.id} {task.title || 'Без названия'}
@@ -651,9 +651,9 @@ function ProjectDashboardPage({
             periodLabel={displayedPeriod === 'all' ? 'Весь период' : `Спринт ${displayedPeriod}`}
           />
         ) : (
-          <section className="min-w-0 rounded-2xl border border-solid border-[#e3e8e5] bg-white p-5 shadow-sm">
+          <section className="min-w-0 rounded-2xl border border-solid border-panel-border bg-card p-5 shadow-sm">
             <h2 className="m-0 text-[15px] font-bold">Качество планирования</h2>
-            <p className="mt-4 text-xs text-[#748079]" role="status">
+            <p className="mt-4 text-xs text-caption" role="status">
               {dataError ? 'Нет данных за выбранный период.' : 'Загрузка показателей…'}
             </p>
           </section>

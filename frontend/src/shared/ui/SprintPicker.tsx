@@ -21,7 +21,7 @@ function formatDate(value: string): string {
   return dateFormatter.format(new Date(`${value}T00:00:00`))
 }
 
-const arrowClass = 'flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-solid border-[#d6ded8] bg-white text-[#59665f] shadow-none transition-colors hover:bg-[#edf8f0] disabled:cursor-not-allowed disabled:opacity-35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22bf45]'
+const arrowClass = 'flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-solid border-control-border bg-card text-control-text shadow-none transition-colors hover:bg-[var(--theme-active,#edf8f0)] disabled:cursor-not-allowed disabled:opacity-35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22bf45]'
 
 export function SprintPicker({value, sprints, onChange, loading = false}: SprintPickerProps) {
   const [open, setOpen] = useState(false)
@@ -54,7 +54,7 @@ export function SprintPicker({value, sprints, onChange, loading = false}: Sprint
           <button
             type="button"
             aria-label={`Период показателей: ${label}`}
-            className="flex h-9 min-w-0 w-[180px] cursor-pointer items-center justify-between gap-3 rounded-lg border border-solid border-[#d6ded8] bg-white px-3 text-xs text-[#18201c] shadow-none transition-colors hover:border-[#22bf45] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22bf45]"
+            className="flex h-9 min-w-0 w-[180px] cursor-pointer items-center justify-between gap-3 rounded-lg border border-solid border-control-border bg-card px-3 text-xs text-foreground shadow-none transition-colors hover:border-[#22bf45] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22bf45]"
           >
             <span className="truncate">{label}</span>
             {loading ? (
@@ -69,19 +69,19 @@ export function SprintPicker({value, sprints, onChange, loading = false}: Sprint
           align="end"
           sideOffset={8}
           aria-label="Выбор периода"
-          className="w-[280px] max-w-[calc(100vw-24px)] rounded-xl border border-solid border-[#dce5df] bg-white p-2 text-[#18201c] shadow-lg"
+          className="w-[280px] max-w-[calc(100vw-24px)] rounded-xl border border-solid border-[color:var(--theme-line,#dce5df)] bg-card p-2 text-foreground shadow-lg"
         >
           <button
             type="button"
             aria-pressed={value === 'all'}
             onClick={() => select('all')}
-            className={`flex w-full cursor-pointer items-center justify-between rounded-lg border-0 px-3 py-2.5 text-left text-xs shadow-none hover:bg-[#edf8f0] focus-visible:outline-2 focus-visible:outline-[#22bf45] ${value === 'all' ? 'bg-[#e7f7ec] font-semibold text-[#16852f]' : 'bg-transparent text-[#18201c]'}`}
+            className={`flex w-full cursor-pointer items-center justify-between rounded-lg border-0 px-3 py-2.5 text-left text-xs shadow-none hover:bg-[var(--theme-active,#edf8f0)] focus-visible:outline-2 focus-visible:outline-[#22bf45] ${value === 'all' ? 'bg-[var(--theme-active,#e7f7ec)] font-semibold text-[color:var(--theme-green,#16852f)]' : 'bg-transparent text-foreground'}`}
           >
             Весь период
             {value === 'all' && <Check size={16} aria-hidden="true" />}
           </button>
 
-          <div className="my-2 border-0 border-t border-solid border-[#edf0ee]" />
+          <div className="my-2 border-0 border-t border-solid border-divider" />
 
           <div className="max-h-[min(320px,50dvh)] space-y-1 overflow-y-auto overscroll-contain">
             {items.map((sprint) => {
@@ -93,11 +93,11 @@ export function SprintPicker({value, sprints, onChange, loading = false}: Sprint
                   type="button"
                   aria-pressed={active}
                   onClick={() => select(String(sprint.number))}
-                  className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg border-0 px-3 py-2.5 text-left shadow-none hover:bg-[#edf8f0] focus-visible:outline-2 focus-visible:outline-[#22bf45] ${active ? 'bg-[#e7f7ec] text-[#16852f]' : 'bg-transparent text-[#18201c]'}`}
+                  className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg border-0 px-3 py-2.5 text-left shadow-none hover:bg-[var(--theme-active,#edf8f0)] focus-visible:outline-2 focus-visible:outline-[#22bf45] ${active ? 'bg-[var(--theme-active,#e7f7ec)] text-[color:var(--theme-green,#16852f)]' : 'bg-transparent text-foreground'}`}
                 >
                   <span className="grid gap-1">
                     <span className="text-xs font-semibold">Спринт {sprint.number}</span>
-                    <span className="text-[11px] font-normal text-[#748079]">
+                    <span className="text-[11px] font-normal text-caption">
                       {formatDate(sprint.start)} — {formatDate(sprint.end)}
                     </span>
                   </span>
@@ -107,7 +107,7 @@ export function SprintPicker({value, sprints, onChange, loading = false}: Sprint
               )
             })}
 
-            {!items.length && <p className="px-3 py-2 text-xs text-[#748079]">Спринты ещё не настроены</p>}
+            {!items.length && <p className="px-3 py-2 text-xs text-caption">Спринты ещё не настроены</p>}
           </div>
         </PopoverContent>
       </Popover>

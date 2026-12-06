@@ -143,20 +143,20 @@ function DataSourcesContent({email, disabled}: DataSourcesProps & {email?: strin
   const title = timestamp != null ? `Последнее обновление: ${dateFormatter.format(timestamp)}` : undefined
 
   return (
-    <section className="mt-5 rounded-[16px] border border-[#e2e7e4] bg-[#fafcfb] p-3" aria-label="Источники данных" aria-busy={syncing}>
-      <p className="text-[13px] leading-5 text-[#748079]">Источники данных</p>
+    <section className="mt-5 rounded-[16px] border border-[color:var(--theme-line,#e2e7e4)] bg-[var(--theme-field,#fafcfb)] p-3" aria-label="Источники данных" aria-busy={syncing}>
+      <p className="text-[13px] leading-5 text-caption">Источники данных</p>
 
-      <div className="mt-1 flex items-center justify-between gap-3 text-[14px] font-bold text-[#111813]">
+      <div className="mt-1 flex items-center justify-between gap-3 text-[14px] font-bold text-[color:var(--theme-text,#111813)]">
         <span>GitLab</span>
         <span>Redmine</span>
       </div>
 
-      <p className="mt-2 text-[11px] leading-relaxed text-[#748079]" title={title} role="status">
+      <p className="mt-2 text-[11px] leading-relaxed text-caption" title={title} role="status">
         {message}
       </p>
 
       <button
-        className="mt-2 flex min-h-8 w-full cursor-pointer items-center justify-center gap-2 rounded-full !border-0 bg-[#e7f7ec] px-3 py-1.5 text-[12px] text-[#111813] !shadow-none transition-colors hover:bg-[#d8f0df] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22c55e] disabled:cursor-not-allowed disabled:opacity-60"
+        className="mt-2 flex min-h-8 w-full cursor-pointer items-center justify-center gap-2 rounded-full !border-0 bg-[var(--theme-active,#e7f7ec)] px-3 py-1.5 text-[12px] text-[color:var(--theme-text,#111813)] !shadow-none transition-colors hover:bg-[var(--theme-active,#d8f0df)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22c55e] disabled:cursor-not-allowed disabled:opacity-60"
         type="button"
         disabled={disabled || syncing || !email}
         onClick={() => {if (email) void syncOwnedProjects(email)}}
@@ -166,7 +166,7 @@ function DataSourcesContent({email, disabled}: DataSourcesProps & {email?: strin
       </button>
 
       {!syncing && Boolean(current?.details.length) && (
-        <details className="mt-2 text-[11px] leading-relaxed text-[#748079]">
+        <details className="mt-2 text-[11px] leading-relaxed text-caption">
           <summary className="cursor-pointer">Подробности</summary>
           <ul className="mt-1 space-y-1">
             {current?.details.map((detail, index) => <li key={index}>{detail}</li>)}
