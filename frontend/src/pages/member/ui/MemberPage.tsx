@@ -145,19 +145,13 @@ function MemberDetails({projectId, memberId}: {projectId: string; memberId: stri
 
         if (controller.signal.aborted) return
 
-        const notices: string[] = []
-
-        if (start !== requestedStart || end !== requestedEnd) {
-          notices.push(`Данные доступны за часть периода: ${formatDate(start)} — ${formatDate(end)}.`)
-        }
-
-        if (sync.last_error) {
-          notices.push('Последняя синхронизация завершилась ошибкой. Показаны сохранённые данные.')
-        }
+        const notice = start !== requestedStart || end !== requestedEnd
+          ? `Данные доступны за часть периода: ${formatDate(start)} — ${formatDate(end)}.`
+          : null
 
         setData(result)
         setError(null)
-        setPeriodNotice(notices.length ? notices.join(' ') : null)
+        setPeriodNotice(notice)
       } catch (reason: unknown) {
         if (controller.signal.aborted) return
         setError(reason instanceof Error ? reason.message : 'Не удалось загрузить участника.')

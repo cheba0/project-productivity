@@ -489,7 +489,7 @@
 
 .deadlines h2 {
   flex-shrink: 0;
-  margin: 0 0 12px;
+  margin: 0 0 8px;
   font-size: 16px;
   line-height: 1.4;
 }
@@ -502,6 +502,8 @@
 
 .deadlines .table {
   min-width: 440px;
+  border-collapse: separate;
+  border-spacing: 0;
   font-size: 14px;
 }
 
@@ -509,7 +511,7 @@
   position: sticky;
   top: 0;
   z-index: 1;
-  padding: 10px 0;
+  padding: 8px 0;
   background: #fff;
   font-size: 11px;
 }

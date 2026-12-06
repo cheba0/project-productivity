@@ -26,7 +26,7 @@ function formatDate(value: string): string {
   return Number.isNaN(date.getTime()) ? 'Дата неизвестна' : dateFormatter.format(date)
 }
 
-function getStatusLabel(data: SyncStatus): string {
+function getStatusLabel(data: SyncStatus): string | null {
   switch (data.state) {
     case 'not_configured':
       return 'Источники не настроены'
@@ -35,7 +35,7 @@ function getStatusLabel(data: SyncStatus): string {
     case 'needs_refresh':
       return 'Требуется обновление данных'
     case 'error':
-      return data.has_cached_data ? 'Ошибка обновления · доступны сохранённые данные' : 'Не удалось загрузить данные'
+      return data.has_cached_data ? null : 'Не удалось загрузить данные'
     case 'ready':
       return 'Данные загружены'
   }
@@ -88,6 +88,7 @@ export function ProjectSyncStatus({projectId, refreshKey = ''}: ProjectSyncStatu
   }
 
   const data = current.data
+  const label = getStatusLabel(data)
   const color = data.state === 'ready' ? 'bg-[#22c55e]' : data.state === 'error' ? 'bg-[#fb7185]' : 'bg-[#fbbf24]'
 
   return (
@@ -99,10 +100,12 @@ export function ProjectSyncStatus({projectId, refreshKey = ''}: ProjectSyncStatu
         </p>
       )}
 
-      <p className="flex items-start gap-1.5">
-        <span className={`mt-1 h-1.5 w-1.5 shrink-0 rounded-full ${color}`} aria-hidden="true" />
-        <span>{getStatusLabel(data)}</span>
-      </p>
+      {label && (
+        <p className="flex items-start gap-1.5">
+          <span className={`mt-1 h-1.5 w-1.5 shrink-0 rounded-full ${color}`} aria-hidden="true" />
+          <span>{label}</span>
+        </p>
+      )}
     </div>
   )
 }

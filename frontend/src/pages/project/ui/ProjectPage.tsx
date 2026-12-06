@@ -279,25 +279,13 @@ function ProjectDashboardPage({
 
         if (controller.signal.aborted) return
 
-        const notices: string[] = []
-
-        if (start !== requestedStart || end !== requestedEnd) {
-          notices.push(
-            `Данные доступны за часть выбранного периода: ` +
-            `${formatDate(start)} — ${formatDate(end)}.`,
-          )
-        }
-
-        if (syncStatus.last_error) {
-          notices.push(
-            'Последняя синхронизация завершилась ошибкой. ' +
-            'Показаны ранее сохранённые данные.',
-          )
-        }
+        const notice = start !== requestedStart || end !== requestedEnd
+          ? `Данные доступны за часть выбранного периода: ${formatDate(start)} — ${formatDate(end)}.`
+          : null
 
         setDashboard(result)
         setDataError(null)
-        setPeriodNotice(notices.length ? notices.join(' ') : null)
+        setPeriodNotice(notice)
       } catch (reason: unknown) {
         if (controller.signal.aborted) return
 

@@ -131,27 +131,16 @@ export function MemberActivityPanel({
 
         if (controller.signal.aborted) return
 
-        const notices: string[] = []
-
-        if (start !== requested.start || end !== requested.end) {
-          notices.push(
-            `Учтены доступные даты: ${formatDate(start)} — ${formatDate(end)}.`,
-          )
-        }
-
-        if (sync.last_error) {
-          notices.push(
-            'Последняя синхронизация завершилась ошибкой. ' +
-            'Используется сохранённая история.',
-          )
-        }
+        const notice = start !== requested.start || end !== requested.end
+          ? `Учтены доступные даты: ${formatDate(start)} — ${formatDate(end)}.`
+          : null
 
         setResult({
           key: requestKey,
           data,
           currentSprint,
           error: null,
-          notice: notices.length ? notices.join(' ') : null,
+          notice,
         })
       } catch (reason: unknown) {
         if (controller.signal.aborted) return

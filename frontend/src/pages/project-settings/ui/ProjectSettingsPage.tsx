@@ -129,7 +129,6 @@ function SettingsEditor({initialProject}: {initialProject: ProjectDto}) {
   const [form, setForm] = useState<SettingsForm>(() => toForm(initialProject))
   const [saving, setSaving] = useState(false)
   const [saveError, setSaveError] = useState<string | null>(null)
-  const [saveMessage, setSaveMessage] = useState<string | null>(null)
   const [isAddMemberOpen, setIsAddMemberOpen] = useState(false)
   const [isDeleteProjectOpen, setIsDeleteProjectOpen] = useState(false)
   const [archiveBusy, setArchiveBusy] = useState(false)
@@ -143,7 +142,6 @@ function SettingsEditor({initialProject}: {initialProject: ProjectDto}) {
 
   function change(field: keyof SettingsForm, value: string) {
     setForm((previous) => ({...previous, [field]: value}))
-    setSaveMessage(null)
     setSaveError(null)
   }
 
@@ -152,7 +150,6 @@ function SettingsEditor({initialProject}: {initialProject: ProjectDto}) {
     if (!canManage || submitting.current || archiveBusy) return
 
     setSaveError(null)
-    setSaveMessage(null)
 
     try {
       const name = form.name.trim()
@@ -210,27 +207,14 @@ function SettingsEditor({initialProject}: {initialProject: ProjectDto}) {
       if (gitlabToken) payload.gitlab_token = gitlabToken
       if (redmineToken) payload.redmine_token = redmineToken
 
-      if (Object.keys(payload).length === 0) {
-        setSaveMessage('Изменений нет.')
-        return
+      if (Object.keys(payload).length > 0) {
+        submitting.current = true
+        setSaving(true)
+        await updateProject(project.id, payload)
+        useProjectSyncStore.getState().invalidateProjects()
       }
 
-      const needsSync =
-        payload.gitlab_url !== undefined || payload.redmine_url !== undefined ||
-        payload.gitlab_token !== undefined || payload.redmine_token !== undefined ||
-        payload.start_date !== undefined
-
-      submitting.current = true
-      setSaving(true)
-
-      const updated = await updateProject(project.id, payload)
-
-      setProject(updated)
-      setForm(toForm(updated))
-      useProjectSyncStore.getState().invalidateProjects()
-      setSaveMessage(needsSync
-        ? 'Настройки сохранены. Нажмите «Обновить данные», чтобы загрузить показатели с новыми настройками.'
-        : 'Настройки сохранены.')
+      navigate('/')
     } catch (reason: unknown) {
       setSaveError(reason instanceof Error ? reason.message : 'Не удалось сохранить настройки.')
     } finally {
@@ -452,7 +436,6 @@ function SettingsEditor({initialProject}: {initialProject: ProjectDto}) {
         </div>
 
         {saveError && <p role="alert" className="px-1 text-sm text-[#b42318]">{saveError}</p>}
-        {saveMessage && <p role="status" className="px-1 text-sm text-[#16852f]">{saveMessage}</p>}
 
         <footer className={styles.actions}>
           <div className={styles.primaryActions}>

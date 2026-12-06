@@ -101,8 +101,8 @@ function DataSourcesContent({email, disabled}: DataSourcesProps & {email?: strin
           const status = item.value
           const timestamp = status.last_success_at ? Date.parse(status.last_success_at) : NaN
 
-          if (status.state === 'ready' && status.has_cached_data && Number.isFinite(timestamp)) {
-            timestamps.push(timestamp)
+          if ((status.state === 'ready' || status.state === 'error') && status.has_cached_data) {
+            if (Number.isFinite(timestamp)) timestamps.push(timestamp)
             return
           }
 
@@ -116,8 +116,8 @@ function DataSourcesContent({email, disabled}: DataSourcesProps & {email?: strin
           details.push(`${name}: ${reason}`)
         })
 
-        if (timestamps.length === projects.length) {
-          setResult({key: requestKey, timestamp: Math.min(...timestamps), message: '', details: []})
+        if (details.length === 0) {
+          setResult({key: requestKey, timestamp: timestamps.length === projects.length ? Math.min(...timestamps) : null, message: '', details: []})
           return
         }
 
