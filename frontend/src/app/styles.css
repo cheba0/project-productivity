@@ -107,7 +107,8 @@ select:focus-visible {
   --theme-green: #4bc46d;
   --theme-selected: #42a75e;
   --theme-active: #2a493b;
-  --theme-plan-green: #42644c;
+  --theme-plan-green: #2d6543;
+  --theme-sprint-green: #2b443a;
   --theme-plan-purple: #50547a;
   --theme-purple: #343d55;
   --theme-rose: #503741;

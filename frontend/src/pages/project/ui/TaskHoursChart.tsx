@@ -62,10 +62,10 @@ function taskAppearance(task: DashboardTask, normalColor: string, normalEdge: st
   }
 
   if (deviation <= 0.2 + 1e-9) {
-    return {label: 'Превышение до 20%', color: '#ffd166', edge: '#e5a000'}
+    return {label: 'Превышение до 20%', color: '#f2b928', edge: '#e5a000'}
   }
 
-  return {label: 'Превышение более 20%', color: '#ff9daf', edge: '#ff4265'}
+  return {label: 'Превышение более 20%', color: '#ed6b88', edge: '#d95d78'}
 }
 
 function LegendPair({colors, label}: {colors: [string, string]; label: string}) {
@@ -202,10 +202,10 @@ export function TaskHoursChart({
 
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-body-text" aria-label="Обозначения графика">
           <LegendPair colors={['var(--theme-plan-green, #c4edce)', 'var(--theme-plan-purple, #d9d9ff)']} label="План" />
-          <LegendPair colors={['#79d88c', '#a5a3ff']} label="Норма" />
+          <LegendPair colors={['#3dbb60', '#8078d6']} label="Норма" />
 
           <span title="Жёлтый — превышение до 20%, розовый — более 20%">
-            <LegendPair colors={['#ff9daf', '#ffd166']} label="Ошибка планирования" />
+            <LegendPair colors={['#ed6b88', '#f2b928']} label="Ошибка планирования" />
           </span>
 
           <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
@@ -243,9 +243,9 @@ export function TaskHoursChart({
                 const sprint = group.sprint
                 const selected = sprint !== null && selectedPeriod === String(sprint.number)
                 const purple = sprint !== null && sprint.number % 2 === 0
-                const background = sprint === null ? 'var(--theme-field, #f2f4f3)' : purple ? 'var(--theme-purple, #eeefff)' : 'var(--theme-active, #e8f7ed)'
+                const background = sprint === null ? 'var(--theme-field, #f2f4f3)' : purple ? 'var(--theme-purple, #eeefff)' : 'var(--theme-sprint-green, #e8f7ed)'
                 const planColor = purple ? 'var(--theme-plan-purple, #d9d9ff)' : 'var(--theme-plan-green, #c4edce)'
-                const normalColor = purple ? '#a5a3ff' : '#79d88c'
+                const normalColor = purple ? '#8078d6' : '#3dbb60'
                 const normalEdge = purple ? '#7165f5' : '#22b947'
 
                 const normalTasks = group.tasks.filter((task) => getTaskQuality(task) === 'normal').length

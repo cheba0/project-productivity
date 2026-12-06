@@ -120,6 +120,11 @@ export function StudentWorkloadTable({
                   ? student.hours_deviation_percent
                   : null
 
+                const deviationColor = difference === null || !Number.isFinite(difference)
+                  ? 'unknown'
+                  : Math.abs(difference) > 20 ? 'error'
+                    : Math.abs(difference) > 10 ? 'warning' : 'normal'
+
                 const maximum = Math.max(
                   actual ?? 0,
                   planned ?? 0,
@@ -192,6 +197,7 @@ export function StudentWorkloadTable({
                           {actual !== null && (
                             <span
                               className={styles.actual}
+                              data-deviation={deviationColor}
                               style={{
                                 width: `${Math.max(0, actual) / maximum * 100}%`,
                               }}
@@ -215,7 +221,7 @@ export function StudentWorkloadTable({
                     </td>
 
                     <td>
-                      <span className={styles.deviation}>
+                      <span className={styles.deviation} data-deviation={deviationColor}>
                         {deviation(difference)}
                       </span>
                     </td>

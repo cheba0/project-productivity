@@ -170,14 +170,14 @@
   width: 150px;
   height: 13px;
   border-radius: 999px;
-  background: var(--theme-field, #e9eeeb);
+  background: var(--theme-track, #e9eeeb);
 }
 
 .actual {
   position: absolute;
   inset: 0 auto 0 0;
   border-radius: inherit;
-  background: #a2e4af;
+  background: var(--workload-color, #89978f);
 }
 
 .plan {
@@ -235,4 +235,26 @@
 .memberLink:focus-visible::after {
   outline: 2px solid #22bf45;
   outline-offset: -2px;
+}
+
+.actual[data-deviation='normal'],
+.deviation[data-deviation='normal'] {
+  --workload-color: #3ead5d;
+}
+
+.actual[data-deviation='warning'],
+.deviation[data-deviation='warning'] {
+  --workload-color: #f5b900;
+}
+
+.actual[data-deviation='error'],
+.deviation[data-deviation='error'] {
+  --workload-color: #e16b88;
+}
+
+.deviation[data-deviation='normal'],
+.deviation[data-deviation='warning'],
+.deviation[data-deviation='error'] {
+  border-color: var(--workload-color);
+  background: color-mix(in srgb, var(--workload-color) 15%, transparent);
 }
