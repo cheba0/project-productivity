@@ -94,6 +94,7 @@ select:focus-visible {
 
 :root[data-theme="dark"] {
   color-scheme: dark;
+  --theme-plan-marker: #ffffff;
   --theme-canvas: #1b1d1e;
   --theme-panel: #2c353a;
   --theme-chrome: #293237;

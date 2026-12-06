@@ -1,3 +1,4 @@
+import { Input } from '../../../shared/ui/input'
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 
@@ -11,6 +12,8 @@ import {
 
 import styles from './ProjectCreatePage.module.css'
 import {useProjectSyncStore} from '../../../store/projectSyncStore'
+
+const dateInputClass = 'h-10 w-[110px] rounded-full border-input bg-field px-3 text-center text-sm text-[color:var(--theme-muted,#85918a)] [&::-webkit-calendar-picker-indicator]:hidden'
 
 export function ProjectCreatePage() {
   const [warningDays, setWarningDays] = useState('7')
@@ -183,12 +186,13 @@ export function ProjectCreatePage() {
                   />
                 </label>
 
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className={styles.dateCaption}>Сроки проекта</span>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-3 text-sm text-[color:var(--theme-text,#58655e)]">
+                  <span >Сроки проекта</span>
 
-                  <label className={styles.dateField}>
+                  <label className="flex items-center gap-3">
                     <span>от</span>
-                    <input
+                    <Input
+                      className={dateInputClass}
                       name="startDate"
                       type="date"
                       aria-label="Дата начала проекта"
@@ -197,9 +201,10 @@ export function ProjectCreatePage() {
                     />
                   </label>
 
-                  <label className={styles.dateField}>
+                  <label className="flex items-center gap-3">
                     <span>до</span>
-                    <input
+                    <Input
+                      className={dateInputClass}
                       name="deadline"
                       type="date"
                       aria-label="Дата завершения проекта"

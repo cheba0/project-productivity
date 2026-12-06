@@ -186,7 +186,7 @@
   width: 3px;
   height: 13px;
   border-radius: 2px;
-  background: #18201c;
+  background: var(--theme-plan-marker, #18201c);
   transform: translateX(-50%);
 }
 

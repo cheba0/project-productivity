@@ -96,7 +96,6 @@
 }
 
 .field input,
-.dateField input,
 .numberField input {
   box-sizing: border-box;
   min-width: 0;
@@ -120,26 +119,6 @@
 
 .fields:disabled {
   opacity: 0.65;
-}
-
-.dateCaption {
-  color: var(--theme-muted, #748078);
-  font-size: 12px;
-}
-
-.dateField {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--theme-muted, #748078);
-  font-size: 12px;
-}
-
-.dateField input {
-  min-height: 36px;
-  padding: 7px 10px;
-  border-radius: 999px;
-  font-size: 12px;
 }
 
 .integrations {

@@ -255,13 +255,6 @@ export function EditMemberDialog({
             </fieldset>
           </div>
 
-          <p className="text-xs leading-relaxed text-caption">
-            GitLab-email используется для поиска коммитов.
-            Redmine ID — для задач и трудозатрат.
-            Пустой Redmine ID удалит привязку; пустой GitLab-email
-            вернёт поиск по email участника.
-          </p>
-
           {error && (
             <p role="alert" className="text-sm text-[color:var(--theme-danger,#b42318)]">
               {error}
