@@ -1,5 +1,5 @@
-import {useEffect, useState} from 'react'
-import {LayoutGrid, Info, LogOut, Settings, LoaderCircle} from 'lucide-react'
+import {useEffect, useId, useState} from 'react'
+import {LayoutGrid, Info, LogOut, Settings, LoaderCircle, Menu} from 'lucide-react'
 import {Link, useLocation, useMatch} from 'react-router'
 
 import {getProjects, type ProjectListResponse} from '../../entities/project'
@@ -31,6 +31,8 @@ function getInitials(name: string): string {
 export function Sidebar({
   userName, loggingOut = false, onLogout, onOpenStatusLegend, onOpenSettings,
 }: SidebarProps) {
+  const menuId = useId()
+  const [menuOpen, setMenuOpen] = useState(false)
   const {pathname} = useLocation()
   const projectMatch = useMatch('/projects/:projectId/*')
 
@@ -77,11 +79,18 @@ export function Sidebar({
 
   return (
     <aside className={styles.sidebar}>
+      <div className={styles.brandRow}>
       <Link className={styles.brand} to="/">
         <img className={styles.logo} src="/tpu-logo.png" alt="" width={32} height={32} />
         <span>ТПУ.Метрика</span>
       </Link>
 
+      <button className={styles.menuToggle} type="button" aria-label="Меню"
+        aria-expanded={menuOpen} aria-controls={menuId} onClick={() => setMenuOpen(!menuOpen)}>
+        <Menu size={24} aria-hidden="true" />
+      </button>
+      </div>
+      <div id={menuId} className={styles.menuContent} data-open={menuOpen}>
       <nav className={styles.navigation} aria-label="Основная навигация">
         <p className={styles.caption}>Меню</p>
 
@@ -148,6 +157,7 @@ export function Sidebar({
             </div>
           </div>
         )}
+      </div>
       </div>
     </aside>
   )

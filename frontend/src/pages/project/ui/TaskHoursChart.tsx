@@ -20,6 +20,7 @@ interface SprintGroup {
 }
 
 interface TooltipState {
+  interactive?: boolean
   task: DashboardTask
   kind: 'plan' | 'fact'
   label: string
@@ -107,7 +108,7 @@ export function TaskHoursChart({
     }
   }, [])
 
-  function showTooltip(event: MouseEvent<HTMLElement>, task: DashboardTask, kind: 'plan' | 'fact', label: string) {
+  function showTooltip(event: MouseEvent<HTMLElement>, task: DashboardTask, kind: 'plan' | 'fact', label: string, interactive = false) {
     const card = event.currentTarget.closest('[data-sprint-card]')
     const scroll = event.currentTarget.closest('[data-chart-scroll]')
 
@@ -136,7 +137,7 @@ export function TaskHoursChart({
     const center = (visibleLeft + visibleRight) / 2
     const left = Math.max(chartLeft, Math.min(center - width / 2, chartRight - width))
 
-    setTooltip({
+    setTooltip({interactive,
       task,
       kind,
       label,
@@ -323,10 +324,15 @@ export function TaskHoursChart({
                                     rel={issueUrl ? 'noopener noreferrer' : undefined}
                                     aria-label={`Задача ${task.id}: ${task.title}. План ${hours(task.estimated_hours)} ч${issueUrl ? '. Открыть в Redmine в новой вкладке' : ''}`}
                                     onMouseEnter={(event) => showTooltip(event, task, 'plan', appearance.label)}
-                                    onMouseLeave={() => setTooltip(null)}
+                                    onMouseLeave={() => { if (!window.matchMedia('(max-width: 760px)').matches) setTooltip(null) }}
                                     onClick={(event) => {
                                       event.stopPropagation()
-                                      setTooltip(null)
+                                      if (window.matchMedia('(max-width: 760px)').matches) {
+                                        event.preventDefault()
+                                        showTooltip(event, task, 'plan', appearance.label, true)
+                                      } else {
+                                        setTooltip(null)
+                                      }
                                     }}
                                     className={`absolute inset-x-0 bottom-0 z-10 block rounded-t-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22bf45] ${issueUrl ? 'cursor-pointer' : 'cursor-default'} ${plannedTask ? 'border border-dashed border-[color:var(--theme-line,#a6b2aa)]' : ''}`}
                                     style={{
@@ -343,10 +349,15 @@ export function TaskHoursChart({
                                     rel={issueUrl ? 'noopener noreferrer' : undefined}
                                     aria-label={`Задача ${task.id}: ${task.title}. Факт ${hours(task.spent_hours)} ч${issueUrl ? '. Открыть в Redmine в новой вкладке' : ''}`}
                                     onMouseEnter={(event) => showTooltip(event, task, 'fact', appearance.label)}
-                                    onMouseLeave={() => setTooltip(null)}
+                                    onMouseLeave={() => { if (!window.matchMedia('(max-width: 760px)').matches) setTooltip(null) }}
                                     onClick={(event) => {
                                       event.stopPropagation()
-                                      setTooltip(null)
+                                      if (window.matchMedia('(max-width: 760px)').matches) {
+                                        event.preventDefault()
+                                        showTooltip(event, task, 'fact', appearance.label, true)
+                                      } else {
+                                        setTooltip(null)
+                                      }
                                     }}
                                     className={`absolute bottom-0 left-1/2 z-20 block -translate-x-1/2 rounded-t-[5px] transition-shadow duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22bf45] ${issueUrl ? 'cursor-pointer' : 'cursor-default'}`}
                                     style={{
@@ -406,6 +417,9 @@ export function TaskHoursChart({
             overflow: 'hidden',
           }}
         >
+          {visibleTooltip.interactive && redmineIssueUrl(redmineUrl, visibleTooltip.task.id) && (
+            <a className="absolute inset-0 rounded-xl pointer-events-auto" href={redmineIssueUrl(redmineUrl, visibleTooltip.task.id)!} target="_blank" rel="noopener noreferrer" aria-label="Открыть задачу в Redmine" />
+          )}
           <strong className="block break-words">#{visibleTooltip.task.id} {visibleTooltip.task.title}</strong>
           <span className="mt-1 block">{visibleTooltip.task.status}</span>
           <span className="block">
