@@ -150,6 +150,12 @@ export function ProjectPage() {
   )
 }
 
+interface PeriodResult {
+  period: string
+  dashboard: ProjectDashboard
+  notice: string | null
+}
+
 function ProjectDashboardPage({
   projectId,
 }: {
@@ -157,7 +163,11 @@ function ProjectDashboardPage({
 }) {
   const syncRevision = useProjectSyncStore((state) => state.revision)
   const [project, setProject] = useState<ProjectDto | null>(null)
-  const [periodNotice, setPeriodNotice] = useState<string | null>(null)
+  const cache = useRef(new Map<string, PeriodResult>())
+  const [displayed, setDisplayed] = useState<PeriodResult | null>(null)
+  const [showSpinner, setShowSpinner] = useState(false)
+  const dashboard = displayed?.dashboard
+  const displayedPeriod = displayed?.period
   const [now, setNow] = useState(() => Date.now())
   const [sprints, setSprints] = useState<ProjectSprint[]>([])
   const [period, setPeriod] = useState('all')
@@ -187,15 +197,17 @@ function ProjectDashboardPage({
 
     return () => window.clearInterval(timer)
   }, [])
-  const [dashboard, setDashboard] =
-    useState<ProjectDashboard | null>(null)
 
   const [projectError, setProjectError] = useState<string | null>(null)
-  const [dataError, setDataError] = useState<string | null>(null)
+  const [dataError, setDataError] = useState<{period: string; message: string} | null>(null)
   const [reload, setReload] = useState(0)
+
+  const generation = `${syncRevision}:${reload}`
+  const [loadedGeneration, setLoadedGeneration] = useState<string | null>(null)
 
   useEffect(() => {
     const controller = new AbortController()
+    cache.current.clear()
 
     Promise.all([
       getProject(projectId, controller.signal),
@@ -205,6 +217,8 @@ function ProjectDashboardPage({
         if (controller.signal.aborted) return
 
         setProjectError(null)
+        setShowSpinner(false)
+        setLoadedGeneration(generation)
         setProject(projectData)
         setSprints(sprintData.items)
 
@@ -219,11 +233,13 @@ function ProjectDashboardPage({
       })
 
     return () => controller.abort()
-  }, [projectId, syncRevision, reload])
+  }, [projectId, generation])
 
   useEffect(() => {
-    if (!project) return
+    if (loadedGeneration !== generation) return
+    if (cache.current.has(period)) return
 
+    const timer = window.setTimeout(() => setShowSpinner(true), 250)
     const controller = new AbortController()
 
     async function loadDashboard() {
@@ -283,40 +299,48 @@ function ProjectDashboardPage({
           ? `Данные доступны за часть выбранного периода: ${formatDate(start)} — ${formatDate(end)}.`
           : null
 
-        setDashboard(result)
+        const entry = {period, dashboard: result, notice}
+        cache.current.set(period, entry)
+        setDisplayed(entry)
         setDataError(null)
-        setPeriodNotice(notice)
       } catch (reason: unknown) {
         if (controller.signal.aborted) return
 
-        setDashboard(null)
-        setPeriodNotice(null)
-        setDataError(
-          reason instanceof Error
-            ? reason.message
-            : 'Не удалось загрузить показатели проекта.',
-        )
+        if (displayedPeriod && displayedPeriod !== period) setPeriod(displayedPeriod)
+        setDataError({
+          period,
+          message: reason instanceof Error ? reason.message : 'Не удалось загрузить показатели проекта.',
+        })
+      } finally {
+        window.clearTimeout(timer)
+        if (!controller.signal.aborted) setShowSpinner(false)
       }
     }
 
     void loadDashboard()
 
-    return () => controller.abort()
-  }, [project, projectId, period, sprints, reload, syncRevision])
+    return () => {
+      controller.abort()
+      window.clearTimeout(timer)
+    }
+  }, [projectId, period, sprints, generation, loadedGeneration, displayedPeriod])
 
   function changePeriod(value: string) {
     if (value === period) return
-    
-    setDashboard(null)
+
+    setShowSpinner(false)
     setDataError(null)
-    setPeriodNotice(null)
+    const cached = cache.current.get(value)
+    if (cached) setDisplayed(cached)
     setPeriod(value)
   }
 
   function refresh() {
-    setDashboard(null)
+    if (dataError && dataError.period !== period) {
+      changePeriod(dataError.period)
+      return
+    }
     setDataError(null)
-    setPeriodNotice(null)
     setReload((value) => value + 1)
   }
 
@@ -333,7 +357,7 @@ function ProjectDashboardPage({
     return <p role="status">Загрузка проекта…</p>
   }
 
-  const sprintIndex = sprints.findIndex((sprint) => String(sprint.number) === period)
+  const sprintIndex = sprints.findIndex((sprint) => String(sprint.number) === displayedPeriod)
   const previousSprint = sprints[sprintIndex - 1]
   const today = dateOnly(new Date(now))
   const timeline = projectTimeline(
@@ -382,7 +406,7 @@ function ProjectDashboardPage({
   return (
     <section className={styles.page}>
       {headerControlsElement && createPortal(
-        <SprintPicker value={period} sprints={sprints} onChange={changePeriod} />,
+        <SprintPicker loading={Boolean(displayed) && showSpinner} value={period} sprints={sprints} onChange={changePeriod} />,
         headerControlsElement,
       )}
       <header className={styles.projectHeader}>
@@ -465,20 +489,20 @@ function ProjectDashboardPage({
         </nav>
       </header>
 
-      {dataError ? (
+      {dataError && (
         <div className={styles.errorPanel} role="alert">
-          <p>{dataError}</p>
+          <p>{dataError.message}</p>
           <button className="button" type="button" onClick={refresh}>
             Повторить
           </button>
         </div>
-      ) : !dashboard || !summary ? (
-        <p role="status">Загрузка показателей проекта…</p>
-      ) : (
+      )}
+      {!dashboard && <p role="status">Загрузка показателей проекта…</p>}
+      {dashboard && summary && (
         <>
-          {periodNotice && (
+          {displayed?.notice && (
             <p className={styles.notice} role="status">
-              {periodNotice}
+              {displayed?.notice}
             </p>
           )}
 
@@ -609,7 +633,7 @@ function ProjectDashboardPage({
           redmineUrl={project.redmine_url}
           sprints={sprints}
           today={today}
-          selectedPeriod={period}
+          selectedPeriod={displayedPeriod ?? 'all'}
           refreshKey={reload}
           onSelectSprint={(number) => {
             const value = String(number)
@@ -617,14 +641,14 @@ function ProjectDashboardPage({
           }}
         />
 
-        {dashboard && !dataError ? (
+        {dashboard ? (
           <PlanningQualityCard
             projectId={projectId}
             tasks={dashboard.tasks}
             redmineAvailable={dashboard.sources.redmine !== 'not_configured'}
             isSprint={sprintIndex >= 0}
             previousSprint={previousSprint}
-            periodLabel={period === 'all' ? 'Весь период' : `Спринт ${period}`}
+            periodLabel={displayedPeriod === 'all' ? 'Весь период' : `Спринт ${displayedPeriod}`}
           />
         ) : (
           <section className="min-w-0 rounded-2xl border border-solid border-[#e3e8e5] bg-white p-5 shadow-sm">
@@ -636,7 +660,7 @@ function ProjectDashboardPage({
         )}
       </div>
 
-      {dashboard && !dataError && (
+      {dashboard && (
         <StudentWorkloadTable
           projectId={projectId}
           students={dashboard.students}

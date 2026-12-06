@@ -1,5 +1,5 @@
 import {useState} from 'react'
-import {Check, ChevronDown, ChevronLeft, ChevronRight} from 'lucide-react'
+import {Check, ChevronDown, ChevronLeft, ChevronRight, LoaderCircle} from 'lucide-react'
 import {Popover, PopoverContent, PopoverTrigger} from './popover'
 
 interface SprintOption {
@@ -9,6 +9,7 @@ interface SprintOption {
 }
 
 interface SprintPickerProps {
+  loading?: boolean
   value: string
   sprints: SprintOption[]
   onChange: (value: string) => void
@@ -22,7 +23,7 @@ function formatDate(value: string): string {
 
 const arrowClass = 'flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-solid border-[#d6ded8] bg-white text-[#59665f] shadow-none transition-colors hover:bg-[#edf8f0] disabled:cursor-not-allowed disabled:opacity-35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22bf45]'
 
-export function SprintPicker({value, sprints, onChange}: SprintPickerProps) {
+export function SprintPicker({value, sprints, onChange, loading = false}: SprintPickerProps) {
   const [open, setOpen] = useState(false)
   const items = [...sprints].sort((a, b) => a.number - b.number)
   const index = items.findIndex((item) => String(item.number) === value)
@@ -56,7 +57,11 @@ export function SprintPicker({value, sprints, onChange}: SprintPickerProps) {
             className="flex h-9 min-w-0 w-[180px] cursor-pointer items-center justify-between gap-3 rounded-lg border border-solid border-[#d6ded8] bg-white px-3 text-xs text-[#18201c] shadow-none transition-colors hover:border-[#22bf45] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22bf45]"
           >
             <span className="truncate">{label}</span>
-            <ChevronDown size={15} className={`shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+            {loading ? (
+              <span role="status" aria-label="Загрузка выбранного периода">
+                <LoaderCircle size={15} className="motion-safe:animate-spin" aria-hidden="true" />
+              </span>
+            ) : <ChevronDown size={15} className={`shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />}
           </button>
         </PopoverTrigger>
 
