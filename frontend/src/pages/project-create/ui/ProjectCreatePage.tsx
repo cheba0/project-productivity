@@ -156,7 +156,7 @@ export function ProjectCreatePage() {
         <form className={styles.form} onSubmit={handleSubmit}>
           <div className={styles.columns}>
             <fieldset className={styles.fields} disabled={saving}>
-              <legend className={styles.srOnly}>
+              <legend className="sr-only">
                 Настройки нового проекта
               </legend>
 
@@ -183,7 +183,7 @@ export function ProjectCreatePage() {
                   />
                 </label>
 
-                <div className={styles.dates}>
+                <div className="flex flex-wrap items-center gap-3">
                   <span className={styles.dateCaption}>Сроки проекта</span>
 
                   <label className={styles.dateField}>

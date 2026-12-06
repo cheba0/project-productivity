@@ -28,6 +28,8 @@ interface Column {
   cells: (Cell | null)[]
 }
 
+const legendItemClass = 'inline-flex items-center gap-1.5'
+
 const numberFormat = new Intl.NumberFormat('ru-RU', {
   maximumFractionDigits: 2,
 })
@@ -401,7 +403,7 @@ export function MemberActivityMap({
       </div>
 
       <footer className="mt-auto flex flex-wrap gap-x-4 gap-y-2 border-0 border-t border-solid border-[#edf0ee] pt-4 text-[11px] text-[#748079]">
-        <span className="inline-flex items-center gap-1.5">
+        <span className={legendItemClass}>
           <i
             className="size-4 rounded bg-[#edf0ee]"
             aria-hidden="true"
@@ -409,7 +411,7 @@ export function MemberActivityMap({
           Нет активности
         </span>
 
-        <span className="inline-flex items-center gap-1.5">
+        <span className={legendItemClass}>
           GitLab
           {['#d4d2ff', '#aaa7ff', '#7774ff'].map((color) => (
             <i
@@ -421,7 +423,7 @@ export function MemberActivityMap({
           ))}
         </span>
 
-        <span className="inline-flex items-center gap-1.5">
+        <span className={legendItemClass}>
           Redmine
           {['#beeac8', '#7bd78f', '#32bf55'].map((color) => (
             <i
@@ -433,7 +435,7 @@ export function MemberActivityMap({
           ))}
         </span>
 
-        <span className="inline-flex items-center gap-1.5">
+        <span className={legendItemClass}>
           <i
             className="size-4 rounded"
             style={{
@@ -445,7 +447,7 @@ export function MemberActivityMap({
           GitLab + Redmine
         </span>
 
-        <span className="inline-flex items-center gap-1.5">
+        <span className={legendItemClass}>
           <i
             className="size-4 rounded border border-dashed border-[#bdc8c0] bg-[#edf0ee]"
             aria-hidden="true"
@@ -453,7 +455,7 @@ export function MemberActivityMap({
           Выходной
         </span>
 
-        <span className="inline-flex items-center gap-1.5">
+        <span className={legendItemClass}>
           <i
             className="size-4 rounded border border-dashed border-[#dce0dd] bg-white"
             aria-hidden="true"
@@ -462,7 +464,7 @@ export function MemberActivityMap({
         </span>
 
         {currentSprint && (
-          <span className="inline-flex items-center gap-1.5">
+          <span className={legendItemClass}>
             <i
               className="size-4 rounded border border-solid border-[#7774ff] bg-white"
               aria-hidden="true"

@@ -122,13 +122,6 @@
   opacity: 0.65;
 }
 
-.dates {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-}
-
 .dateCaption {
   color: #748078;
   font-size: 12px;
@@ -346,16 +339,6 @@
 .page a:focus-visible {
   outline: 2px solid #20bd46;
   outline-offset: 3px;
-}
-
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 .form > .error {

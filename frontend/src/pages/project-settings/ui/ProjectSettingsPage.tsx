@@ -240,6 +240,8 @@ function SettingsEditor({initialProject}: {initialProject: ProjectDto}) {
   }
 
   const disabled = !canManage || saving || archiveBusy
+  const dateInputClass =
+    'h-10 w-[110px] rounded-full border-[#cbd4ce] bg-white px-3 text-center text-sm text-[#85918a] [&::-webkit-calendar-picker-indicator]:hidden'
   const fieldClass = 'grid gap-2 text-xs'
   const inputClass = 'h-9 bg-white'
 
@@ -290,7 +292,7 @@ function SettingsEditor({initialProject}: {initialProject: ProjectDto}) {
                       type="date" value={form.startDate}
                       onChange={(event) => change('startDate', event.target.value)}
                       disabled={disabled} aria-label="Дата начала проекта"
-                      className="h-10 w-[110px] rounded-full border-[#cbd4ce] bg-white px-3 text-center text-sm text-[#85918a] [&::-webkit-calendar-picker-indicator]:hidden"
+                      className={dateInputClass}
                     />
                   </label>
 
@@ -300,7 +302,7 @@ function SettingsEditor({initialProject}: {initialProject: ProjectDto}) {
                       type="date" value={form.deadline} min={form.startDate || undefined}
                       onChange={(event) => change('deadline', event.target.value)}
                       disabled={disabled} aria-label="Дата завершения проекта"
-                      className="h-10 w-[110px] rounded-full border-[#cbd4ce] bg-white px-3 text-center text-sm text-[#85918a] [&::-webkit-calendar-picker-indicator]:hidden"
+                      className={dateInputClass}
                     />
                   </label>
                 </div>
