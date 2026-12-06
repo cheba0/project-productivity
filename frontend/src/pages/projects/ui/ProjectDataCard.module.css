@@ -143,7 +143,7 @@
   height: 26px;
   box-sizing: border-box;
 
-  border: 2px solid var(--theme-line, #fff);
+  border: 0;
   border-radius: 50%;
   background: var(--theme-active, #c9efd3);
 
@@ -300,10 +300,6 @@
 
 .archivedCard .badge {
   background: var(--theme-panel, #fff);
-}
-
-.archivedCard .avatar {
-  border-color: var(--theme-line, #f6f8f7);
 }
 
 .archiveDetails {
