@@ -13,14 +13,10 @@ analytics_db records are a separate, legacy read-only source.
 - URL examples: `https://gitlab.com/group/repo` and
   `https://redmine.example.org/projects/project-identifier`.
 - The backend requires HTTPS, resolves hosts to **public** addresses,
-  and rejects arbitrary localhost/private/IP-literal hosts. It now requires
-  **exact, operator-approved hostname matches** in
-  `PROJECT_API_ALLOWED_HOSTS` for custom GitLab and Redmine servers.
-  The built-in public GitLab SaaS hostname `gitlab.com` is approved by
-  default. Arbitrary public DNS names are **not** automatically trusted.
-  To allow a Redmine server, set e.g.
-  `PROJECT_API_ALLOWED_HOSTS=redmine.example.org` in the **deployment**
-  environment after checking that this is an actual trusted public service.
+  and rejects localhost/private/IP-literal hosts, non-HTTPS URLs and
+  nonstandard ports. The current direct-project integration does not require
+  a domain to be registered in `PROJECT_API_ALLOWED_HOSTS` in advance.
+  The provider must be reachable over public HTTPS from the backend.
   This is not the same as migrating the developer's local Redmine.
 - `PROJECT_GITLAB_API_BASE` for nonstandard GitLab installations, if used,
   must have the **same HTTPS hostname** as the project URL. The previously
@@ -32,7 +28,7 @@ analytics_db records are a separate, legacy read-only source.
   separate protection.
 - `PROJECT_TOKEN_ENCRYPTION_KEY` must be a stable Fernet key, configured
   outside Git; otherwise new project tokens cannot be encrypted/decrypted.
-- A connection must be reachable **from Cloud.ru**, not merely from a
+- A connection must be reachable **from Yandex Cloud**, not merely from a
   developer's Windows machine. The test Redmine on local localhost does
   not need to be migrated.
 - GitLab and Redmine credentials travel only as API headers; the
@@ -85,12 +81,12 @@ For direct per-project GitLab/Redmine calls, the HTTP client performs a
 fresh DNS resolution, rejects private/non-global answers and pins the
 connection to one verified public IP. The original HTTPS hostname is
 preserved in both Host and TLS SNI, so server certificates are still
-verified against the approved name. A later DNS flip cannot redirect
+verified against the original hostname. A later DNS flip cannot redirect
 that request to a private socket destination. Provider tokens are sent
 only after resolution passes. Redirects are disabled.
 
 The existing legacy integration producers use different HTTP clients:
 they are **not** covered by this fix. Restrict their egress separately,
-and keep the local test Redmine out of Cloud.ru. Outbound firewall and
+and keep the local test Redmine out of Yandex Cloud. Outbound firewall and
 metadata endpoint isolation are still required for a safe production
-deployment. Only run real-provider tests with separately approved hosts.
+deployment. Only run real-provider tests with authorized test projects and valid public HTTPS endpoints.

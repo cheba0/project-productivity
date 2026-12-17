@@ -1,18 +1,31 @@
 # ТПУ.Метрика
 
-Веб-приложение для мониторинга проектной работы: задачи и трудозатраты из **Redmine**, коммиты и Merge Requests из **GitLab**, активность и загруженность участников, план/факт по спринтам и дедлайны.
+Веб-приложение для мониторинга проектной работы: задачи и трудозатраты из **Redmine**, коммиты и Merge Requests из **GitLab**, активность участников, план/факт по спринтам и дедлайны.
+
+## Рабочее приложение
+
+- Сайт: [https://tpu-metrics.ru](https://tpu-metrics.ru).
+- Backend и frontend размещены на виртуальной машине **Yandex Cloud**; публичный HTTPS обслуживает Nginx.
+- Вход через единую авторизацию ТПУ. Для работы с проектами необходима действующая пользовательская сессия.
 
 ## Структура репозитория
 
-- [`backend/`](backend/README.md) — Python/FastAPI, PostgreSQL, Kafka, фоновые синхронизации источников, REST API, Docker Compose, миграции и GitHub Actions CI/CD.
-- `frontend/` — React/TypeScript/Vite. Визуализация и подключение новых API выполняются frontend-разработчиком.
-- `.github/workflows/frontend-ci.yml` — отдельный frontend CI.
-- `.github/workflows/backend-ci-cd.yml` — backend-тесты, публикация Docker-образа и управляемый CD на Cloud.ru.
+- [backend/](backend/README.md) — Python 3.12, FastAPI, PostgreSQL 16, Apache Kafka, Alembic, Docker Compose, REST API и фоновая синхронизация.
+- `frontend/` — React, TypeScript, Vite.
+- [Backend CI/CD](.github/workflows/backend-ci-cd.yml) — тесты, публикация Docker-образа в GHCR и развёртывание backend на сервере через SSH.
+- [Frontend CI](.github/workflows/frontend-ci.yml) — проверка и сборка frontend; публикация статических файлов выполняется отдельно.
 
-## Как подключаются реальные данные
+## Подключение реальных данных
 
-После входа через TPU пользователь создаёт проект и указывает адреса проектов GitLab/Redmine и токены чтения. Backend проверяет адреса, шифрует токены и запускает фоновую синхронизацию. Данные сохраняются в PostgreSQL, поступают в аналитику и выдаются фронтенду через `/api/projects/{id}/dashboard` и другие API.
+После входа через ТПУ пользователь создаёт проект и указывает публичные HTTPS-адреса проектов GitLab/Redmine и токены чтения. Можно подключить один или оба источника. Backend проверяет URL, шифрует токены и запускает фоновую синхронизацию. По умолчанию обновление выполняется каждые 15 минут; есть ручное обновление.
 
-**Важно:** форма создания проекта и визуализация на frontend должны быть подключены к REST API frontend-разработчиком. Backend не загружает сторонние API-токены в браузер и не записывает их в GitHub.
+Показатели выдаются через `/api/projects/{id}/dashboard` и другие API проекта. Для персональных метрик в профиле участника указывают email автора GitLab-коммитов и/или числовой ID пользователя Redmine.
 
-**Установка, запуск, примеры JSON, CI/CD и настройка Cloud.ru:** [инструкция для backend](backend/README.md).
+## Документация
+
+- [Локальный запуск, настройка окружения, API и CI/CD](backend/README.md).
+- [Подключение GitLab и Redmine](backend/PROVIDER_CONNECTIONS.md).
+- [Контракт метрик проекта](backend/PROJECT_METRICS_API.md).
+- [Спринты и дедлайны](backend/SPRINT_AND_DEADLINES_API.md).
+
+Не добавляйте реальные ключи, пароли и токены в Git. Production-настройки хранятся на сервере, а не во frontend.
